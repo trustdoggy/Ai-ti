@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="AI로 쓴 글에서 기계적인 상투 표현을 찾아 표시하고, 사람 글처럼 고치는 길을 알려 주는 글 점검 도구.">
+<title>AI 티 지우개</title>
+<style>
+  :root{
+    --paper:#f8f4ea;
+    --card:#fffdf7;
+    --ink:#211e1a;
+    --ink-soft:#4b443a;
+    --muted:#7b7161;
+    --line:#e5dccb;
+    --pen:#c2422c;
+    --pen-soft:#f7e2da;
+    --stamp:#b23a26;
+    --ok:#2f6b4f;
+    --t1:#c2422c;   /* 연결어 */
+    --t2:#a4631a;   /* 상투구 */
+    --t3:#2f5f8a;   /* 번역투 */
+    --t4:#8a2f6b;   /* 강조 */
+    --t5:#3f6b2a;   /* 나열 */
+    --t6:#6b5b2a;   /* 마무리 */
+    --t7:#4a4a4a;   /* 문장 */
+    --s1:#f8e5e0; --s2:#f6ecdb; --s3:#e2ecf5; --s4:#f4e4ef; --s5:#e8f0e0; --s6:#efe9d8;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#141312;
+      --card:#1d1b19;
+      --ink:#f0eae0;
+      --ink-soft:#d3cabc;
+      --muted:#a2988a;
+      --line:#312d28;
+      --pen:#ff8161;
+      --pen-soft:#3a231e;
+      --stamp:#ff8161;
+      --ok:#84caa2;
+      --t1:#ff8161;
+      --t2:#e0a860;
+      --t3:#8cb8e0;
+      --t4:#d98fc0;
+      --t5:#9ec97e;
+      --t6:#cfc07a;
+      --t7:#b6b0a6;
+      --s1:#3a231e; --s2:#332a1d; --s3:#1f2b36; --s4:#33222c; --s5:#243024; --s6:#2e2a1e;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size:16px;
+    line-height:1.62;
+    -webkit-text-size-adjust:100%;
+    padding:0 16px calc(40px + env(safe-area-inset-bottom));
+    letter-spacing:-0.01em;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+  header{padding:34px 4px 18px}
+  .kicker{
+    margin:0 0 6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;
+  }
+  h1{
+    margin:0;font-family:"Black Han Sans", Jua, Pretendard, sans-serif;
+    font-size:clamp(30px,8.4vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:400;
+  }
+  h1 .dot{color:var(--pen)}
+  .lede{margin:12px 0 0;color:var(--ink-soft);font-size:16px;max-width:38em}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px;
+    margin:14px 0;
+  }
+  .card h2{
+    margin:0 0 6px;font-size:15px;letter-spacing:.01em;font-weight:700;
+  }
+  .hint{color:var(--muted);font-size:13px;margin:0 0 10px}
+  .label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+  .label .hint{display:inline;font-weight:400;margin-left:6px}
+  textarea{
+    width:100%;min-height:170px;resize:vertical;
+    background:var(--paper);
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px;
+    font-family:Hahmlet, Pretendard, serif;
+    font-size:16px;line-height:1.78;
+  }
+  textarea:focus{outline:2px solid var(--pen);outline-offset:1px;border-color:transparent}
+  .actions{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .btn{
+    font:inherit;font-size:14px;font-weight:600;
+    border-radius:999px;padding:9px 15px;cursor:pointer;
+    border:1px solid var(--line);background:transparent;color:var(--ink-soft);
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost:hover{border-color:var(--pen);color:var(--pen)}
+  .live{margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .empty p{margin:0 0 8px}
+  .empty strong{font-family:Hahmlet, serif;font-weight:600}
+  .how{margin:10px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+  .how li{margin:4px 0}
+
+  .score{display:flex;align-items:center;gap:18px;padding:20px}
+  .stamp{
+    flex:0 0 auto;width:108px;height:108px;border-radius:22px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border:3px solid var(--stamp);
+    color:var(--stamp);
+    transform:rotate(-4deg);
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,.5), transparent 60%);
+    box-shadow:inset 0 0 0 2px var(--card), inset 0 0 0 3px var(--stamp);
+  }
+  .stamp .num{
+    font-family:"Black Han Sans", Pretendard, sans-serif;
+    font-size:42px;line-height:1;letter-spacing:-0.02em;
+  }
+  .stamp .of{font-size:11px;letter-spacing:.1em;opacity:.8;margin-top:2px}
+  .band-title{margin:0 0 4px;font-family:Hahmlet, serif;font-weight:700;font-size:20px;line-height:1.3}
+  .band-desc{margin:0;color:var(--ink-soft);font-size:14.5px}
+  .meter{height:6px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+  .meter i{display:block;height:100%;width:0;background:var(--pen);border-radius:99px;transition:width .35s ease}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);padding:0;overflow:hidden}
+  .stat{background:var(--card);padding:12px 10px;text-align:center}
+  .stat .k{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.01em}
+  .stat b{display:block;font-size:17px;font-variant-numeric:tabular-nums;margin-top:2px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;
+  }
+  .chip .sw{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+  .chip b{font-variant-numeric:tabular-nums}
+
+  .manuscript{
+    font-family:Hahmlet, Pretendard, serif;
+    font-size:16.5px;line-height:2.0;
+    background:var(--paper);
+    border:1px dashed var(--line);
+    border-radius:12px;
+    padding:16px 14px;
+    white-space:pre-wrap;word-break:break-word;
+  }
+  mark{
+    background:transparent;color:inherit;
+    border-bottom:2px solid currentColor;
+    padding:0 1px;border-radius:2px;
+  }
+  mark.t1{color:var(--t1);background:var(--s1)}
+  mark.t2{color:var(--t2);background:var(--s2)}
+  mark.t3{color:var(--t3);background:var(--s3)}
+  mark.t4{color:var(--t4);background:var(--s4)}
+  mark.t5{color:var(--t5);background:var(--s5)}
+  mark.t6{color:var(--t6);background:var(--s6)}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+  .findings{list-style:none;margin:0;padding:0}
+  .findings li{
+    padding:12px 0;border-top:1px solid var(--line);
+  }
+  .findings li:first-child{border-top:0;padding-top:2px}
+  .fhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .fphrase{font-family:Hahmlet, serif;font-weight:700;font-size:16px}
+  .fcount{font-size:12.5px;color:var(--pen);font-weight:700}
+  .ftype{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+  .ftip{margin:5px 0 0;font-size:14px;color:var(--ink-soft)}
+  .more{font-size:13px;color:var(--muted);margin:10px 0 0}
+
+  .habits{margin:0;padding-left:20px}
+  .habits li{margin:8px 0;font-size:15px;color:var(--ink-soft)}
+  .habits b{color:var(--ink)}
+
+  footer{margin:26px 4px 0;color:var(--muted);font-size:12.5px;line-height:1.6}
+  footer p{margin:0}
+
+  @media (min-width:820px){
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+    .grid .card{margin:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">글 점검 도구</p>
+    <h1>AI 티<span class="dot">.</span> 지우개</h1>
+    <p class="lede">AI로 쓴 글에는 같은 냄새가 남습니다. 문장은 고르고, 접속부사는 많고, “중요합니다”로 끝납니다. 이 화면은 그런 자리를 빨갛게 짚어 줍니다.</p>
+  </header>
+
+  <section class="card">
+    <label class="label" for="src">검사할 글 <span class="hint">붙여넣으면 바로 검사합니다</span></label>
+    <textarea id="src" spellcheck="false" placeholder="여기에 글을 붙여넣으세요.&#10;예: 또한 AI는 우리의 글쓰기 방식을 크게 변화시켰습니다. 따라서 …"></textarea>
+    <div class="actions">
+      <button class="btn ghost" id="sampleBtn" type="button">예시 글 넣어보기</button>
+      <button class="btn ghost" id="clearBtn" type="button">지우기</button>
+      <span class="live" id="liveCount">0자</span>
+    </div>
+  </section>
+
+  <section class="card empty" id="empty">
+    <p><strong>판정이 아니라 지도입니다.</strong> 이 도구는 “AI가 썼다”고 단정하지 않습니다. 사람이 써도 상투구는 나오고, AI가 써도 좋은 문장은 나옵니다.</p>
+    <p>대신 사람 글이 잘 안 쓰는 습관을 세어 <em>AI 티 지수</em>로 보여 줍니다.</p>
+    <ol class="how">
+      <li>글을 붙여넣습니다.</li>
+      <li>빨간 표시를 하나씩 지우거나 바꿔 씁니다.</li>
+      <li>점수가 내려가면 사람 냄새가 올라간 것입니다.</li>
+    </ol>
+  </section>
+
+  <div id="out" hidden>
+    <section class="card score">
+      <div class="stamp"><span class="num" id="scoreNum">0</span><span class="of">/ 100</span></div>
+      <div class="band" style="min-width:0">
+        <p class="band-title" id="bandTitle"></p>
+        <p class="band-desc" id="bandDesc"></p>
+        <div class="meter"><i id="meterFill"></i></div>
+      </div>
+    </section>
+
+    <section class="card stats">
+      <div class="stat"><span class="k">공백 포함</span><b id="c1">-</b></div>
+      <div class="stat"><span class="k">공백 제외</span><b id="c2">-</b></div>
+      <div class="stat"><span class="k">바이트</span><b id="c3">-</b></div>
+      <div class="stat"><span class="k">문장</span><b id="c4">-</b></div>
+      <div class="stat"><span class="k">평균 문장</span><b id="c5">-</b></div>
+      <div class="stat"><span class="k">읽는 시간</span><b id="c6">-</b></div>
+    </section>
+
+    <section class="card">
+      <h2>분야별로 몇 번 나왔나</h2>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>교정지</h2>
+        <p class="hint">빨간 자리가 AI 냄새가 나는 곳입니다.</p>
+        <div class="manuscript" id="manuscript"></div>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <section class="card">
+        <h2>짚은 곳과 바꿔 볼 말</h2>
+        <ul class="findings" id="findings"></ul>
+        <p class="more" id="more" hidden></p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>오늘의 습관 3가지</h2>
+      <ol class="habits" id="habits"></ol>
+    </section>
+  </div>
+
+  <footer>
+    <p>글은 이 화면 안에서만 계산합니다. 어디로도 보내지 않고, 저장하지도 않습니다.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var TYPES = {
+    "연결어": {cls:"t1", color:"var(--t1)"},
+    "상투구": {cls:"t2", color:"var(--t2)"},
+    "번역투": {cls:"t3", color:"var(--t3)"},
+    "강조":  {cls:"t4", color:"var(--t4)"},
+    "나열":  {cls:"t5", color:"var(--t5)"},
+    "마무리": {cls:"t6", color:"var(--t6)"},
+    "문장":  {cls:"t7", color:"var(--t7)"}
+  };
+
+  var RULES = [
+    {t:"연결어", re:/또한|더욱이|게다가|아울러|나아가|더불어|한편|요컨대|즉,/g,
+     tip:"문장을 잇는 접속부사입니다. 빼고 앞뒤 내용으로 이어 보세요. 정말 필요한 곳 한두 번이면 충분합니다."},
+    {t:"연결어", re:/따라서|그러므로|그러니/g,
+     tip:"“따라서”로 결론을 미는 습관은 AI 문장의 대표 표식입니다. 원인과 결과가 분명할 때만 남기세요."},
+    {t:"연결어", re:/먼저,|첫째,|둘째,|셋째,/g,
+     tip:"나열 표지가 셋을 넘어가면 읽는 사람이 지칩니다. 가장 센 것 하나만 번호를 붙이세요."},
+    {t:"연결어", re:/뿐만 아니라|반면에|이와 함께/g,
+     tip:"“뿐만 아니라”로 덧붙이는 문장은 대개 두 문장으로 나누는 편이 셉니다."},
+
+    {t:"상투구", re:/에 있어서/g,
+     tip:"“~에 있어서”는 “~에서”, “~할 때”로 거의 다 줄어듭니다."},
+    {t:"상투구", re:/할 수 있(다|습니다|을 것입니다|을 것이다)/g,
+     tip:"“~할 수 있다”는 확신을 흐립니다. 무엇이 어떻게 되는지 바로 쓰세요."},
+    {t:"상투구", re:/(하는 것이|하는 게) 중요(하다|합니다)|중요성이 (대두|부각)/g,
+     tip:"“중요합니다”는 아무것도 알려 주지 않습니다. 왜 중요한지, 없으면 무엇이 불편한지 한 문장으로 적으세요."},
+    {t:"상투구", re:/에 도움이 (될|됩니다|된다)|도움이 될 것입니다/g,
+     tip:"도움이 된다는 말 대신, 무엇이 어떻게 달라지는지 쓰세요."},
+    {t:"상투구", re:/(을|를) ?통해|(을|를) ?통하여/g,
+     tip:"“~을 통해”는 한 글에 두 번을 넘기면 기계적으로 들립니다. “-해서”, “-하면”으로 풀어 보세요."},
+    {t:"상투구", re:/고려해 ?볼 수 있(다|습니다)|고려할 필요가 있(다|습니다)/g,
+     tip:"“고려해 볼 수 있다”는 결정을 미룹니다. 권하는 말로 바꾸세요."},
+    {t:"상투구", re:/필요가 있(다|습니다)/g,
+     tip:"“필요가 있다” → “해야 한다”, “하면 된다”."},
+    {t:"상투구", re:/시사하는 바가 (크다|큽니다)|의미가 (깊다|깊습니다)/g,
+     tip:"의미가 깊다는 말은 비워 둔 자리입니다. 무엇을 뜻하는지 직접 적으세요."},
+    {t:"상투구", re:/(라는|이라는) 점에서 (의미|중요)/g,
+     tip:"“~라는 점에서 의미가 있다”는 문장을 스스로 설명하지 않는 말입니다."},
+    {t:"상투구", re:/권장(합니다|드립니다|된다|드려요)/g,
+     tip:"“권장합니다”는 안내문 냄새가 납니다. “하세요”로 충분합니다."},
+    {t:"상투구", re:/하시기 바랍니다|부탁드립니다|부탁드려요/g,
+     tip:"부탁하는 말이 반복되면 정중함이 아니라 형식으로 읽힙니다. 마지막 한 번만."},
+    {t:"상투구", re:/지속적인 (관심|노력|사랑)|앞으로도 (많은 )?(관심|응원)/g,
+     tip:"마무리 인사는 대개 빼도 글이 줄지 않습니다."},
+
+    {t:"번역투", re:/에 의해(서)?/g,
+     tip:"“~에 의해”는 영어 수동태를 옮긴 말입니다. 주어를 세워 능동으로 쓰세요."},
+    {t:"번역투", re:/되어(진다|집니다|졌다|진)/g,
+     tip:"이중 피동입니다. “-된다”로 줄이세요."},
+    {t:"번역투", re:/지게 (된다|됩니다)/g,
+     tip:"“-지게 된다”는 “-된다”로 충분합니다."},
+    {t:"번역투", re:/의 경우(에는|에)?/g,
+     tip:"“~의 경우”는 “~는”으로 대개 해결됩니다."},
+    {t:"번역투", re:/에 대한 (이해|필요|중요|관심|논의)/g,
+     tip:"“~에 대한 이해”는 “~을 이해하기”처럼 풀어 쓰면 사람 말이 됩니다."},
+    {t:"번역투", re:/(을|를) 가지고 있(다|습니다)/g,
+     tip:"“가지고 있다” → “있다”."},
+    {t:"번역투", re:/경향이 있(다|습니다)|것으로 (예상|판단|보인)(된다|됩니다)?/g,
+     tip:"“~경향이 있다”, “~것으로 보인다”는 관찰을 흐립니다. 본 것을 그대로 쓰세요."},
+
+    {t:"강조", re:/매우|정말|굉장히|상당히|너무나/g,
+     tip:"강조 부사는 문장을 세게 만들지 않습니다. 구체적인 숫자나 장면이 더 셉니다."},
+    {t:"나열", re:/다양한/g,
+     tip:"“다양한”은 무엇이 다양한지 감춥니다. 두세 개를 실제로 적으세요."},
+    {t:"마무리", re:/결론적으로|이상으로|다음과 같습니다/g,
+     tip:"마무리 표지는 대개 없어도 됩니다. 마지막 문장이 이미 결론이면 빼세요."}
+  ];
+
+  var SAMPLE = "또한 AI는 우리의 글쓰기 방식을 크게 변화시켰습니다. 따라서 우리는 AI를 단순한 도구로만 볼 것이 아니라 창작의 협업 대상으로 바라볼 필요가 있습니다. 다양한 분야에서 활용 가능성이 매우 높다고 할 수 있습니다. 이를 통해 생산성을 높일 수 있을 것입니다. 나아가 창의성의 중요성이 대두되고 있는 시점에서, AI 활용에 대한 이해를 높이는 것이 중요합니다. 또한 학습과 업무의 경계가 흐려지고, 협업의 방식이 달라지며, 평가의 기준도 함께 바뀌고 있습니다. 결론적으로 지속적인 관심과 노력이 필요하다고 볼 수 있습니다.";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var src = $("src");
+
+  function esc(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function n(x){ return x.toLocaleString("ko-KR"); }
+
+  function byteLen(s){
+    var b = 0;
+    for (var i=0;i<s.length;i++){ b += s.charCodeAt(i) > 127 ? 2 : 1; }
+    return b;
+  }
+
+  function splitSentences(text){
+    return text
+      .replace(/([.!?。？！])\s+/g, "$1\u0001")
+      .split(/[\u0001\n]+/)
+      .map(function(s){ return s.trim(); })
+      .filter(function(s){ return s.length > 0; });
+  }
+
+  function collect(text){
+    var out = [];
+    RULES.forEach(function(rule){
+      rule.re.lastIndex = 0;
+      var m;
+      while ((m = rule.re.exec(text)) !== null){
+        if (m[0].length === 0){ rule.re.lastIndex++; continue; }
+        out.push({start:m.index, end:m.index+m[0].length, text:m[0], t:rule.t, tip:rule.tip});
+      }
+    });
+    out.sort(function(a,b){ return a.start - b.start || (b.end-b.start) - (a.end-a.start); });
+    var clean = [], lastEnd = -1;
+    out.forEach(function(x){
+      if (x.start >= lastEnd){ clean.push(x); lastEnd = x.end; }
+    });
+    return clean;
+  }
+
+  function analyze(raw){
+    var text = raw.replace(/\r\n/g,"\n");
+    var charsWith = text.length;
+    var charsNo = text.replace(/\s/g,"").length;
+    var sentences = splitSentences(text);
+    var lens = sentences.map(function(s){ return s.replace(/\s/g,"").length; });
+    var avg = lens.length ? lens.reduce(function(a,b){return a+b;},0)/lens.length : charsNo;
+    var sd = 0;
+    if (lens.length > 1){
+      var v = lens.reduce(function(a,b){ return a + Math.pow(b-avg,2); },0)/lens.length;
+      sd = Math.sqrt(v);
+    }
+    var cv = avg > 0 ? sd/avg : 1;
+
+    var matches = collect(text);
+    var counts = {};
+    Object.keys(TYPES).forEach(function(k){ counts[k] = 0; });
+    matches.forEach(function(m){ counts[m.t] = (counts[m.t]||0)+1; });
+
+    var longCount = lens.filter(function(L){ return L >= 90; }).length;
+    var longRatio = lens.length ? longCount/lens.length : 0;
+
+    var commaSentences = sentences.filter(function(s){ return (s.match(/,/g)||[]).length >= 3; }).length;
+    if (commaSentences > 0) counts["나열"] += commaSentences;
+
+    var endings = {};
+    sentences.forEach(function(s){
+      var core = s.replace(/[.!?。？！\s]+$/,"");
+      if (core.length < 3) return;
+      var e = core.slice(-3);
+      endings[e] = (endings[e]||0)+1;
+    });
+    var topEnding = "", topCount = 0;
+    Object.keys(endings).forEach(function(k){
+      if (endings[k] > topCount){ topCount = endings[k]; topEnding = k; }
+    });
+    var endingRatio = sentences.length >= 4 ? topCount/sentences.length : 0;
+    if (endingRatio >= 0.6) counts["문장"] += topCount;
+    if (lens.length >= 4 && longCount > 0) counts["문장"] += longCount;
+
+    var findings = [];
+    matches.forEach(function(m){
+      findings.push({phrase:m.text, t:m.t, tip:m.tip, key:m.t+"|"+m.text});
+    });
+    if (commaSentences > 0){
+      findings.push({phrase:"쉼표 세 개가 넘는 문장", t:"나열", tip:"한 문장에 세 가지를 몰아넣으면 숨이 찹니다. 마침표로 끊어 두 문장으로 나누세요.", key:"나열|comma", special:commaSentences});
+    }
+    if (endingRatio >= 0.6){
+      findings.push({phrase:"같은 어미로 끝나는 문장 (“"+topEnding+"”)", t:"문장", tip:"모든 문장이 같은 높이로 끝나면 낭독기처럼 들립니다. 짧은 문장을 하나 섞어 보세요.", key:"문장|ending", special:topCount});
+    }
+    if (longRatio > 0 && lens.length >= 4){
+      findings.push({phrase:"90자 넘는 긴 문장", t:"문장", tip:"긴 문장은 대개 접속사로 이어 붙인 두 문장입니다. 그 자리에서 끊으세요.", key:"문장|long", special:longCount});
+    }
+
+    var grouped = {}, order = [];
+    findings.forEach(function(f){
+      if (!grouped[f.key]){ grouped[f.key] = {key:f.key, phrase:f.phrase, t:f.t, tip:f.tip, count:0}; order.push(f.key); }
+      grouped[f.key].count += (f.special || 1);
+    });
+    var list = order.map(function(k){ return grouped[k]; });
+    list.sort(function(a,b){ return b.count - a.count; });
+
+    var dens = charsNo > 0 ? (matches.length / Math.max(80, charsNo)) * 100 : 0;
+    var score = 0;
+    score += Math.min(50, dens * 7.0);
+    if (lens.length >= 5){
+      if (cv < 0.35) score += 18;
+      else if (cv < 0.5) score += 12;
+      else if (cv < 0.65) score += 6;
+    }
+    score += Math.min(15, longRatio * 30);
+    if (endingRatio >= 0.6) score += 12;
+    else if (endingRatio >= 0.45) score += 6;
+    score = Math.max(0, Math.min(100, Math.round(score)));
+
+    return {
+      text:text, charsWith:charsWith, charsNo:charsNo, bytes:byteLen(text),
+      sentences:sentences.length, avg:Math.round(avg), readMin:Math.max(1, Math.round(charsNo/500)),
+      matches:matches, counts:counts, findings:list, score:score,
+      topEnding:topEnding, endingRatio:endingRatio
+    };
+  }
+
+  var BANDS = [
+    {max:19, title:"사람 냄새 물씬", desc:"AI가 쓴 티가 거의 없습니다. 이대로 두셔도 좋습니다."},
+    {max:39, title:"살짝 AI 향", desc:"몇 군데만 지우면 사람 글이 됩니다. 아래 표시부터 보세요."},
+    {max:59, title:"반은 AI", desc:"상투구가 눈에 띕니다. 표시된 곳을 하나씩 지워 보세요."},
+    {max:79, title:"AI 티가 또렷", desc:"문장이 고르고 접속부사가 많습니다. 문장 길이부터 흔들어 보세요."},
+    {max:100, title:"AI가 쓴 게 티남", desc:"처음부터 다시 쓰는 편이 빠를 수 있습니다. 사실과 장면을 먼저 적고 문장을 만드세요."}
+  ];
+
+  function bandOf(score){
+    for (var i=0;i<BANDS.length;i++){ if (score <= BANDS[i].max) return BANDS[i]; }
+    return BANDS[BANDS.length-1];
+  }
+
+  function render(){
+    var raw = src.value;
+    $("liveCount").textContent = n(raw.length) + "자";
+    if (!raw.trim()){
+      $("out").hidden = true;
+      $("empty").hidden = false;
+      return;
+    }
+    $("empty").hidden = true;
+    $("out").hidden = false;
+
+    var a = analyze(raw);
+    var band = bandOf(a.score);
+
+    $("scoreNum").textContent = a.score;
+    $("bandTitle").textContent = band.title;
+    $("bandDesc").textContent = band.desc;
+    $("meterFill").style.width = a.score + "%";
+
+    $("c1").textContent = n(a.charsWith);
+    $("c2").textContent = n(a.charsNo);
+    $("c3").textContent = n(a.bytes);
+    $("c4").textContent = n(a.sentences);
+    $("c5").textContent = n(a.avg) + "자";
+    $("c6").textContent = a.readMin + "분";
+
+    // chips
+    var chips = $("chips");
+    chips.innerHTML = "";
+    var any = false;
+    Object.keys(TYPES).forEach(function(k){
+      if (!a.counts[k]) return;
+      any = true;
+      var d = document.createElement("span");
+      d.className = "chip";
+      d.innerHTML = '<i class="sw" style="background:'+TYPES[k].color+'"></i>'+k+' <b>'+a.counts[k]+'</b>';
+      chips.appendChild(d);
+    });
+    if (!any){
+      chips.innerHTML = '<span class="chip">짚인 표현이 없습니다</span>';
+    }
+
+    // manuscript
+    var mHtml = "", pos = 0;
+    a.matches.forEach(function(m){
+      mHtml += esc(a.text.slice(pos, m.start));
+      mHtml += '<mark class="'+TYPES[m.t].cls+'" title="'+m.t+'">'+esc(m.text)+'</mark>';
+      pos = m.end;
+    });
+    mHtml += esc(a.text.slice(pos));
+    $("manuscript").innerHTML = mHtml;
+
+    var legend = $("legend");
+    legend.innerHTML = "";
+    Object.keys(TYPES).forEach(function(k){
+      if (!a.counts[k]) return;
+      var s = document.createElement("span");
+      s.innerHTML = '<i style="background:'+TYPES[k].color+'"></i>'+k;
+      legend.appendChild(s);
+    });
+
+    // findings
+    var ul = $("findings");
+    ul.innerHTML = "";
+    var LIMIT = 12;
+    a.findings.slice(0, LIMIT).forEach(function(f){
+      var li = document.createElement("li");
+      li.innerHTML = '<div class="fhead"><span class="fphrase">'+esc(f.phrase)+'</span>'
+        + '<span class="fcount">'+f.count+'회</span>'
+        + '<span class="ftype">'+f.t+'</span></div>'
+        + '<p class="ftip">'+esc(f.tip)+'</p>';
+      ul.appendChild(li);
+    });
+    var more = $("more");
+    if (a.findings.length > LIMIT){
+      more.hidden = false;
+      more.textContent = "이 밖에 " + (a.findings.length - LIMIT) + "가지가 더 짚였습니다. 위쪽 교정지에서 모두 표시됩니다.";
+    } else {
+      more.hidden = true;
+    }
+    if (a.findings.length === 0){
+      var li0 = document.createElement("li");
+      li0.innerHTML = '<p class="ftip">짚을 곳이 없습니다. 접속부사도 상투구도 거의 쓰지 않으셨습니다.</p>';
+      ul.appendChild(li0);
+    }
+
+    // habits
+    var habits = [];
+    if (a.counts["연결어"] >= 2) habits.push('<b>접속부사를 덜어내기</b> — “또한·따라서”를 지우고, 두 문장을 내용으로 잇거나 그냥 놓아두세요.');
+    if (a.counts["상투구"] >= 2) habits.push('<b>“중요합니다” 대신 장면</b> — 무엇이 중요한지가 아니라, 없을 때 무엇이 불편한지를 적으면 글이 살아납니다.');
+    if (a.counts["번역투"] >= 1) habits.push('<b>수동을 능동으로</b> — “~에 의해”, “~되어진다”를 주어가 하는 일로 바꿔 쓰세요.');
+    if (a.counts["강조"] >= 2) habits.push('<b>강조 부사 줄이기</b> — “매우·정말”은 빼고 숫자나 사례를 넣으세요.');
+    if (a.sentences >= 4 && a.endingRatio >= 0.5) habits.push('<b>문장 길이 흔들기</b> — 짧은 문장 하나를 넣으면 같은 어미 반복이 눈에 덜 띕니다.');
+    if (a.findings.some(function(f){ return f.key === "문장|long"; })) habits.push('<b>긴 문장 끊기</b> — 90자가 넘으면 마침표를 하나 넣으세요.');
+    if (habits.length === 0) habits.push('<b>지금 글이 좋습니다</b> — 짚인 습관이 거의 없습니다. 사실 확인만 한 번 더 하세요.');
+
+    var ol = $("habits");
+    ol.innerHTML = "";
+    habits.slice(0,3).forEach(function(h){
+      var li = document.createElement("li");
+      li.innerHTML = h;
+      ol.appendChild(li);
+    });
+  }
+
+  src.addEventListener("input", render);
+  $("sampleBtn").addEventListener("click", function(){
+    src.value = SAMPLE;
+    render();
+    var out = $("out");
+    if (out && out.scrollIntoView){ out.scrollIntoView({behavior:"smooth", block:"start"}); }
+  });
+  $("clearBtn").addEventListener("click", function(){
+    src.value = "";
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
