@@ -4,7 +4,7 @@
 
 AI는 당신을 관찰하고, 예측하고, 당신의 궤적을 무기로 돌려줍니다.
 
-- 🎮 바로 플레이: https://trustdoggy.github.io/mimic-arena/
+- 🎮 바로 플레이: https://trustdoggy.github.io/Ai-ti/mimic-arena/
 - 파일: `index.html` (단일 파일 · HTML5 Canvas · Web Audio · 외부 의존성 0 · 네트워크 불필요)
 - 로컬 실행: `index.html`을 브라우저로 열면 끝 (설치·로그인 없음)
 
