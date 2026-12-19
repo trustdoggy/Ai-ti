@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="FairShift · 알바 급여 검산소 — check in your browser whether a part-time week in Korea meets the minimum wage, weekly holiday pay (주휴수당) and overtime, night and holiday premiums. Open agentic website.">
+    <title>FairShift · 알바 급여 검산소 — what should your week pay?</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#check">Skip to the checker</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="FairShift home">
+        <span class="brand-mark" aria-hidden="true">₩</span>
+        <span class="brand-name">FairShift</span>
+        <span class="brand-sub">알바 급여 검산소</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#check">Check your week</a>
+        <a href="#packet">Evidence packet</a>
+        <a href="#rules">The rules</a>
+        <a href="#assistant">Ask FairShift</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Korea · part-time &amp; hourly work · 2026 / 2027 rates</p>
+        <h1 id="hero-title">Know what your week<br>should pay — before you argue about it.</h1>
+        <p class="lede">Enter your hourly wage and your usual week. FairShift works out the legal minimum in your browser — minimum wage, weekly holiday pay (주휴수당), and the 50% premiums for overtime, night and holiday work — then shows the gap if you were paid less.</p>
+        <ul class="hero-points">
+          <li><strong>Runs in your browser.</strong> No account, no upload, no server of ours.</li>
+          <li><strong>Rules, not guesses.</strong> Each number comes with the clause and the official notice it rests on.</li>
+          <li><strong>An open agentic website.</strong> Its assistant can change your week, explain it, and ask another site for a translation — with your consent.</li>
+        </ul>
+        <p class="scroll-hint"><a href="#check">Start with the example week ↓</a></p>
+      </section>
+
+      <section id="check" class="checker" aria-labelledby="check-title">
+        <div class="section-head">
+          <h2 id="check-title">Check your week <span class="ko">주간 급여 검산</span></h2>
+          <p id="example-note" class="example-note">The page opens with a made-up <strong>example week</strong>. Change any number to match your own.</p>
+        </div>
+
+        <div class="checker-grid">
+          <form id="week-form" class="card form-card" novalidate>
+            <fieldset>
+              <legend>1 · Your pay &amp; workplace <span class="ko">시급·사업장</span></legend>
+              <div class="field-row">
+                <label for="wage-input">Hourly wage (won) <span class="ko">시급</span>
+                  <input id="wage-input" name="hourlyWage" type="number" inputmode="numeric" min="1" max="1000000" step="10" placeholder="10700" autocomplete="off">
+                </label>
+                <label for="year-select">Minimum wage year <span class="ko">최저임금 연도</span>
+                  <select id="year-select" name="year">
+                    <option value="2027">2027 — ₩10,700 (from 1 Jan 2027)</option>
+                    <option value="2026">2026 — ₩10,320</option>
+                  </select>
+                </label>
+              </div>
+              <label for="size-select">Staff at your workplace <span class="ko">상시 근로자 수</span>
+                <select id="size-select" name="workplaceSize">
+                  <option value="fiveOrMore">5 or more — full premiums apply (5인 이상)</option>
+                  <option value="underFive">Fewer than 5 — no statutory premiums, weekly holiday pay still applies (5인 미만)</option>
+                </select>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>2 · Your regular week <span class="ko">주간 근무표</span></legend>
+              <p class="hint">Your <em>agreed</em> schedule, breaks excluded. An end time at or before the start means the next day (an overnight shift). Mark a day <em>holiday</em> only if you worked your weekly or public holiday.</p>
+              <div class="table-wrap">
+                <table class="week-table">
+                  <thead>
+                    <tr><th scope="col">Day</th><th scope="col">Schedule</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Unpaid break (min)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Mon <span class="ko">월</span></th>
+                      <td><select id="day-mon-kind" aria-label="Monday schedule"><option value="off">Off</option><option value="work">Work</option><option value="holiday">Worked on a holiday</option></select></td>
+                      <td><input id="day-mon-start" type="time" aria-label="Monday start"></td>
+                      <td><input id="day-mon-end" type="time" aria-label="Monday end"></td>
+                      <td><input id="day-mon-break" type="number" min="0" max="240" step="5" aria-label="Monday unpaid break in minutes"></td>
+                    </tr>
+                    <tr><th scope="row">Tue <span class="ko">화</span></th>
+                      <td><select id="day-tue-kind" aria-label="Tuesday schedule"><option value="off">Off</option><option value="work">Work</option><option value="holiday">Worked on a holiday</option></select></td>
+                      <td><input id="day-tue-start" type="time" aria-label="Tuesday start"></td>
+                      <td><input id="day-tue-end" type="time" aria-label="Tuesday end"></td>
+                      <td><input id="day-tue-break" type="number" min="0" max="240" step="5" aria-label="Tuesday unpaid break in minutes"></td>
+                    </tr>
+                    <tr><th scope="row">Wed <span class="ko">수</span></th>
+                      <td><select id="day-wed-kind" aria-label="Wednesday schedule"><option value="off">Off</option><option value="work">Work</option><option value="holiday">Worked on a holiday</option></select></td>
+                      <td><input id="day-wed-start" type="time" aria-label="Wednesday start"></td>
+                      <td><input id="day-wed-end" type="time" aria-label="Wednesday end"></td>
+                      <td><input id="day-wed-break" type="number" min="0" max="240" step="5" aria-label="Wednesday unpaid break in minutes"></td>
+                    </tr>
+                    <tr><th scope="row">Thu <span class="ko">목</span></th>
+                      <td><select id="day-thu-kind" aria-label="Thursday schedule"><option value="off">Off</option><option value="work">Work</option><option value="holiday">Worked on a holiday</option></select></td>
+                      <td><input id="day-thu-start" type="time" aria-label="Thursday start"></td>
+                      <td><input id="day-thu-end" type="time" aria-label="Thursday end"></td>
+                      <td><input id="day-thu-break" type="number" min="0" max="240" step="5" aria-label="Thursday unpaid break in minutes"></td>
+                    </tr>
+                    <tr><th scope="row">Fri <span class="ko">금</span></th>
+                      <td><select id="day-fri-kind" aria-label="Friday schedule"><option value="off">Off</option><option value="work">Work</option><option value="holiday">Worked on a holiday</option></select></td>
+                      <td><input id="day-fri-start" type="time" aria-label="Friday start"></td>
+                      <td><input id="day-fri-end" type="time" aria-label="Friday end"></td>
+                      <td><input id="day-fri-break" type="number" min="0" max="240" step="5" aria-label="Friday unpaid break in minutes"></td>
+                    </tr>
+                    <tr><th scope="row">Sat <span class="ko">토</span></th>
+                      <td><select id="day-sat-kind" aria-label="Saturday schedule"><option value="off">Off</option><option value="work">Work</option><option value="holiday">Worked on a holiday</option></select></td>
+                      <td><input id="day-sat-start" type="time" aria-label="Saturday start"></td>
+                      <td><input id="day-sat-end" type="time" aria-label="Saturday end"></td>
+                      <td><input id="day-sat-break" type="number" min="0" max="240" step="5" aria-label="Saturday unpaid break in minutes"></td>
+                    </tr>
+                    <tr><th scope="row">Sun <span class="ko">일</span></th>
+                      <td><select id="day-sun-kind" aria-label="Sunday schedule"><option value="off">Off</option><option value="work">Work</option><option value="holiday">Worked on a holiday</option></select></td>
+                      <td><input id="day-sun-start" type="time" aria-label="Sunday start"></td>
+                      <td><input id="day-sun-end" type="time" aria-label="Sunday end"></td>
+                      <td><input id="day-sun-break" type="number" min="0" max="240" step="5" aria-label="Sunday unpaid break in minutes"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="button-row">
+                <button type="button" id="load-example" class="btn ghost">Load the example week</button>
+                <button type="button" id="clear-week" class="btn ghost">Clear the week</button>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>3 · What you were paid <span class="ko">받은 금액</span> <span class="optional">(optional)</span></legend>
+              <label for="paid-input">Paid for this week (won) <span class="ko">이번 주 지급액</span>
+                <input id="paid-input" name="paidWon" type="number" inputmode="numeric" min="0" max="10000000" step="10" placeholder="430000" autocomplete="off">
+              </label>
+            </fieldset>
+
+            <p id="form-message" class="form-message" role="status"></p>
+            <button id="check-button" class="btn primary" type="submit">Check my week <span class="ko">검산하기</span></button>
+          </form>
+
+          <section id="result-card" class="card result-card" aria-labelledby="result-title">
+            <h2 id="result-title" class="visually-hidden">Result</h2>
+            <p class="result-label">Legal minimum for your week <span class="ko">이번 주 법정 최저</span></p>
+            <p id="result-status" class="result-status" aria-live="polite">—</p>
+            <p id="result-detail" class="result-detail"></p>
+            <p id="result-hours" class="result-hours"></p>
+
+            <table class="lines-table">
+              <thead>
+                <tr><th scope="col">Line <span class="ko">항목</span></th><th scope="col">How it is worked out</th><th scope="col" class="num">Amount</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Hours worked <span class="ko">기본급</span></th><td id="line-base-detail"></td><td id="line-base-amount" class="num"></td></tr>
+                <tr><th scope="row">Weekly holiday pay <span class="ko">주휴수당</span></th><td id="line-weeklyHoliday-detail"></td><td id="line-weeklyHoliday-amount" class="num"></td></tr>
+                <tr><th scope="row">Overtime premium <span class="ko">연장</span></th><td id="line-overtime-detail"></td><td id="line-overtime-amount" class="num"></td></tr>
+                <tr><th scope="row">Night premium <span class="ko">야간</span></th><td id="line-night-detail"></td><td id="line-night-amount" class="num"></td></tr>
+                <tr><th scope="row">Holiday premium <span class="ko">휴일</span></th><td id="line-holiday-detail"></td><td id="line-holiday-amount" class="num"></td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Legal minimum <span class="ko">합계</span></th><td></td><td id="result-total" class="num total"></td></tr>
+              </tfoot>
+            </table>
+
+            <div id="result-notices" class="notices" aria-live="polite"></div>
+            <p class="disclaimer">An estimate for one full week you attended as scheduled. Informational only — not legal advice. See <a href="#rules">the rules and their limits</a>.</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="packet" class="packet" aria-labelledby="packet-title">
+        <div class="section-head">
+          <h2 id="packet-title">Seal an evidence packet <span class="ko">증빙 묶음 봉인</span></h2>
+          <p>Turn the result into a dated summary with its own SHA-256 fingerprint. Keep it for a conversation with your employer, or for a complaint to the labour office (고용노동부, 1350).</p>
+        </div>
+        <div class="card packet-card">
+          <div class="private-fields">
+            <label for="pkt-name">Your name <span class="ko">이름</span> <span class="optional">(optional)</span>
+              <input id="pkt-name" type="text" maxlength="80" autocomplete="name" placeholder="Kim Minji">
+            </label>
+            <label for="pkt-workplace">Workplace <span class="ko">사업장</span> <span class="optional">(optional)</span>
+              <input id="pkt-workplace" type="text" maxlength="120" autocomplete="organization" placeholder="Café Example, Seoul">
+            </label>
+            <p class="lock-note">🔒 These two fields stay in this tab. They are never sent to the AI model and never included in a request to another site — the seal only writes them into your own packet and into the chat's “Private to you” note.</p>
+          </div>
+          <div class="button-row">
+            <button type="button" id="seal-button" class="btn primary">Seal evidence packet <span class="ko">봉인하기</span></button>
+            <button type="button" id="download-button" class="btn ghost" disabled>Download .json</button>
+            <button type="button" id="print-button" class="btn ghost" disabled>Print / save PDF</button>
+          </div>
+          <p id="receipt-status" class="form-message" role="status"></p>
+          <div id="receipt-box" class="receipt" hidden>
+            <dl class="receipt-grid">
+              <div><dt>Receipt <span class="ko">번호</span></dt><dd id="receipt-id"></dd></div>
+              <div><dt>Sealed <span class="ko">시각</span></dt><dd id="receipt-time"></dd></div>
+              <div class="wide"><dt>SHA-256 <span class="ko">지문</span></dt><dd id="receipt-digest" class="mono"></dd></div>
+            </dl>
+            <details open>
+              <summary>Complaint draft <span class="ko">진정서 초안</span></summary>
+              <pre id="receipt-draft" class="draft"></pre>
+            </details>
+            <p class="disclaimer">A sealed packet proves what you entered and when, not that the wage rules legally apply. Bring your contract, rosters, bank records and payslips. Claims lapse 3 years after the due date (근로기준법 제49조).</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="rules" class="rules" aria-labelledby="rules-title">
+        <div class="section-head">
+          <h2 id="rules-title">The rules behind the numbers <span class="ko">적용 규정</span></h2>
+          <p>Rulebook <span id="rulebook-version">2026.12.1</span> · checked 19 December 2026 · sources linked below.</p>
+        </div>
+        <div class="rules-grid">
+          <article class="card rule-card">
+            <h3>1 · Minimum wage <span class="ko">최저임금</span></h3>
+            <p><strong>2027: ₩10,700 an hour</strong> (monthly ₩2,236,300 at 209 h); 2026: ₩10,320. Same rate for every industry and every workplace, including fewer than 5 staff. <em>최저임금법 제5조, 제6조; 고용노동부 고시 제2026-60호 (2026-08-05).</em></p>
+          </article>
+          <article class="card rule-card">
+            <h3>2 · Weekly holiday pay <span class="ko">주휴수당</span></h3>
+            <p>If the 4-week average of your weekly <em>scheduled</em> hours is 15 or more and you attended every scheduled day, you earn one paid holiday's wage: <strong>(weekly scheduled hours ÷ 40) × 8 h × hourly wage</strong>, capped at 8 h. It applies even with fewer than 5 staff. <em>근로기준법 제55조 제1항, 제18조 제3항, 시행령 제30조 제1항.</em></p>
+          </article>
+          <article class="card rule-card">
+            <h3>3 · Overtime, night &amp; holiday premiums <span class="ko">연장·야간·휴일 가산</span></h3>
+            <p>At workplaces with <strong>5 or more staff</strong>: 50% extra for work over 8 h a day or 40 h a week, 50% extra for night work (22:00–06:00), and 50% extra for holiday work up to 8 h (100% after 8 h). A night hour that is also overtime gets both. <em>근로기준법 제56조; 제11조 (5+ staff).</em></p>
+          </article>
+          <article class="card rule-card">
+            <h3>4 · If you were paid less <span class="ko">미지급 시</span></h3>
+            <p>Wages are due on the agreed payday (<em>제43조</em>) and wages claims lapse 3 years after the due date (<em>제49조</em>). Ask your employer first with this packet; then a complaint (진정) to the Ministry of Employment and Labor at <strong>1350</strong> or your local labour office, or legal aid at <strong>132</strong>. Free interpretation is available at 1350 (foreign workers).</p>
+          </article>
+        </div>
+        <div class="card not-covered">
+          <h3>What this calculator does not cover <span class="ko">계산 범위 밖</span></h3>
+          <ul id="not-covered-list">
+            <li>Severance pay (퇴직금) and annual leave pay (연차수당)</li>
+            <li>Insurance, tax or other deductions from pay</li>
+            <li>Allowances that count toward the minimum wage (최저임금 산입범위), such as meals or transport</li>
+            <li>Rules for workers under 18, or workplaces' own agreements that are better than the law</li>
+            <li>Rosters that change week to week: it checks one full week you attended as scheduled, not a 4-week average</li>
+            <li>Whether your workplace really has 5 or more staff, or what your contract says</li>
+            <li>Weeks you did not work your scheduled days, or unpaid leave</li>
+            <li>Laws outside Korea</li>
+          </ul>
+        </div>
+        <div class="card sources">
+          <h3>Official sources <span class="ko">공식 출처</span></h3>
+          <ul>
+            <li><a href="https://www.minimumwage.go.kr/minWage/policy/decisionMain.do" rel="noopener">최저임금위원회 · Minimum Wage Council — yearly rates</a></li>
+            <li><a href="https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4774" rel="noopener">고용노동부 고시 제2026-60호 — 2027 minimum wage notice</a></li>
+            <li><a href="https://www.law.go.kr/법령/근로기준법" rel="noopener">근로기준법 · Labour Standards Act (law.go.kr)</a></li>
+            <li><a href="https://www.moel.go.kr/" rel="noopener">고용노동부 · Ministry of Employment and Labor</a> (complaints: 1350)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask FairShift <span class="ko">에이전트에게 묻기</span></h2>
+        <p>Ask why your week falls short, or tell the assistant your wage, shifts and what you were paid and let it change the page for you. It can seal an evidence packet, and — after you approve a consent card — ask <a href="https://lingo-bridge-271272218381.us-central1.run.app/" rel="noopener">Lingo Bridge</a>, another open agentic website, to explain the result in Vietnamese, Chinese or another language.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Anything you type in the two private fields above stays out of the chat. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>FairShift</strong> · 알바 급여 검산소 — an open agentic website for the Open Agentic Web Challenge. Code MIT licensed. Informational only, not legal advice.</p>
+    </footer>
+    <noscript><p class="noscript">FairShift needs JavaScript to calculate in your browser.</p></noscript>
+  </body>
+</html>

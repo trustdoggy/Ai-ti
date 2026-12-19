@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fairshift",
+      "front_man": "fairshift_assistant",
+      "aliases": [
+        "fairshift",
+        "fairshift_assistant"
+      ],
+      "url": "fairshift"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

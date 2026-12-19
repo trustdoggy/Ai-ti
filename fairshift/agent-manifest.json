@@ -1,0 +1,87 @@
+{
+  "brand": "FairShift Assistant",
+  "networks": [
+    {
+      "name": "fairshift",
+      "front_man": "fairshift_assistant",
+      "hocon": "./fairshift.network.json",
+      "description": "Check whether a part-time week in Korea meets the minimum wage, weekly holiday pay (주휴수당) and overtime, night and holiday premiums — computed in your browser.",
+      "tags": [
+        "agentified-website",
+        "korea",
+        "wages",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "What is Korea's minimum wage for 2027, and who gets weekly holiday pay (주휴수당)?",
+        "The example week is on the page. Was I paid enough, and why?",
+        "My hourly wage is 10,500 won at a workplace with fewer than 5 staff. Change both and tell me what changes.",
+        "Add a Saturday shift, 12:00 to 18:00 with no break, and tell me the new legal minimum.",
+        "Seal an evidence packet for this week, with a complaint draft.",
+        "Can you calculate my severance pay and check the tax deducted from my pay?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://lingo-bridge-271272218381.us-central1.run.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions. The partner is Lingo Bridge, for translating one short public sentence."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fairshift",
+    "front_man": "fairshift_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0e5c4a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fairshift",
+        "front_man": "fairshift_assistant",
+        "aliases": [
+          "fairshift",
+          "fairshift_assistant"
+        ],
+        "url": "fairshift"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_wage_state",
+      "set_terms",
+      "set_day",
+      "set_paid",
+      "seal_evidence_packet",
+      "check_week"
+    ]
+  }
+}
