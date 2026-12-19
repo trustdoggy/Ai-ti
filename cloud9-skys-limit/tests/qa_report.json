@@ -1,0 +1,304 @@
+{
+ "suite": "CLOSE CALL QA",
+ "ranAt": "2026-12-19 16:11:34",
+ "passed": 59,
+ "total": 59,
+ "console": [],
+ "results": [
+  {
+   "name": "boot: title screen shown",
+   "ok": true,
+   "detail": "CLOSE CALL — 60-second clutch arcade"
+  },
+  {
+   "name": "boot: bundled fonts loaded",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "boot: no console errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "how-to: opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "how-to: Escape closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run: countdown screen shown",
+   "ok": true,
+   "detail": "count"
+  },
+  {
+   "name": "run: countdown shows a number",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "run: enters playing state",
+   "ok": true,
+   "detail": "playing/playing t=0.72"
+  },
+  {
+   "name": "run: seed echoed in HUD",
+   "ok": true,
+   "detail": "IQHO"
+  },
+  {
+   "name": "run: HUD visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "input: comet follows the real mouse pointer",
+   "ok": true,
+   "detail": "player=(1060,380) target=(1060,380)"
+  },
+  {
+   "name": "hazard: first hazard spawned from the seed",
+   "ok": true,
+   "detail": "[{\"kind\": \"blast\", \"phase\": \"tele\", \"x\": 610.0153698166828, \"y\": 828.3222469487781, \"t\": 0.06666666666666667, \"tTele\": 1.1563999999999999, \"tAct\": 0.16, \"grazed\": false}]"
+  },
+  {
+   "name": "graze: bot earns grazes with real pointer input",
+   "ok": true,
+   "detail": "grazes=9 chain=9 score=795"
+  },
+  {
+   "name": "graze: chain and score grow",
+   "ok": true,
+   "detail": "maxChain=9 score=795"
+  },
+  {
+   "name": "graze: closest-call clearance tracked",
+   "ok": true,
+   "detail": "15.012863699063885"
+  },
+  {
+   "name": "hazard: multiple hazard kinds seen",
+   "ok": true,
+   "detail": "['beam', 'blast', 'snipe']"
+  },
+  {
+   "name": "render: sustained frame rate (headless software GL)",
+   "ok": true,
+   "detail": "60.4 fps over 2.5s"
+  },
+  {
+   "name": "hud: score text matches state",
+   "ok": true,
+   "detail": "hud=000795 state=795"
+  },
+  {
+   "name": "hud: chain text shows chain",
+   "ok": true,
+   "detail": "CHAIN 9"
+  },
+  {
+   "name": "events: graze events recorded",
+   "ok": true,
+   "detail": "9"
+  },
+  {
+   "name": "events: milestone fired at chain 5",
+   "ok": true,
+   "detail": "[{'k': 'milestone', 't': 11.93, 'p': 5}]"
+  },
+  {
+   "name": "pause: P pauses the run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pause: simulation frozen while paused",
+   "ok": true,
+   "detail": "20.033 -> 20.033"
+  },
+  {
+   "name": "pause: P resumes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hit: standing in a telegraphed strike costs a shield",
+   "ok": true,
+   "detail": "hp 3 -> 2"
+  },
+  {
+   "name": "hit: chain resets and invulnerability starts",
+   "ok": true,
+   "detail": "chain=0 invuln=1.32"
+  },
+  {
+   "name": "hit: HUD shield pips update",
+   "ok": true,
+   "detail": "lost pips=1 hp=2"
+  },
+  {
+   "name": "death: run ends and results screen appears",
+   "ok": true,
+   "detail": "over state=over"
+  },
+  {
+   "name": "results: summary populated",
+   "ok": true,
+   "detail": "{\"score\": 827, \"rank\": {\"min\": 500, \"name\": \"ROOKIE\", \"note\": \"You survived long enough to feel it.\"}, \"time\": 25, \"overtime\": false, \"overtimeElapsed\": 0, \"grazes\": 9, \"maxChain\": 9, \"closest\": 15, \"hits\": 3, \"hp\": 0, \""
+  },
+  {
+   "name": "results: score + rank shown",
+   "ok": true,
+   "detail": "827 / ROOKIE"
+  },
+  {
+   "name": "results: initials entry appears for a qualifying score",
+   "ok": true,
+   "detail": "score=827"
+  },
+  {
+   "name": "initials: keyboard typing fills slots",
+   "ok": true,
+   "detail": "KYL"
+  },
+  {
+   "name": "initials: Enter saves the run to the offline board",
+   "ok": true,
+   "detail": "[{\"id\": \"mxu2w6rm-cymjl\", \"name\": \"KYL\", \"score\": 827, \"chain\": 9, \"time\": 25, \"grazes\": 9, \"closest\": 15, \"seedCode\": \"IQHO\", \"day\": \"2026-12-19\", \"ts\": 1797664273474}]"
+  },
+  {
+   "name": "initials: mini board highlights the saved row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "initials: name entry hides after confirm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "card: highlight card PNG downloads",
+   "ok": true,
+   "detail": "closecall-827-IQHO.png (725392 bytes)"
+  },
+  {
+   "name": "persistence: reload keeps the board (title BEST TODAY)",
+   "ok": true,
+   "detail": "827 · KYL"
+  },
+  {
+   "name": "board: overlay lists today's run",
+   "ok": true,
+   "detail": "['# NAME SCORE MAX CHAIN TIME', '01 KYL 827 ×9 25.0s']"
+  },
+  {
+   "name": "board: all-time tab works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "board: close returns to title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "board window: shows the same daily board",
+   "ok": true,
+   "detail": "['01 KYL 827 ×9']"
+  },
+  {
+   "name": "board window: live-updates when a new score is saved (storage event)",
+   "ok": true,
+   "detail": "['01 ACE 12,345 ×17', '02 KYL 827 ×9']"
+  },
+  {
+   "name": "settings: sound toggle flips + persists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "settings: reduce-flash toggle flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "settings: reduce-flash survives reload",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overtime: run started",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overtime: triggers at 60s",
+   "ok": true,
+   "detail": "elapsed=60.01"
+  },
+  {
+   "name": "overtime: HUD switches to OVERTIME",
+   "ok": true,
+   "detail": "OVERTIME/GRAZE POINTS ×2"
+  },
+  {
+   "name": "overtime: survival bonus added",
+   "ok": true,
+   "detail": "delta=1229 events=[{'k': 'overtime', 't': 60.01, 'p': 1200}]"
+  },
+  {
+   "name": "overtime: graze points are doubled (25 -> 50)",
+   "ok": true,
+   "detail": "50"
+  },
+  {
+   "name": "pause: quit returns to title and clears hazards",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "input: WASD moves the comet",
+   "ok": true,
+   "detail": "dx=266"
+  },
+  {
+   "name": "pause: Escape also pauses",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "console: no errors across the whole desktop session",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "offline: service worker caches the shell",
+   "ok": true,
+   "detail": "controlled=True cached=20"
+  },
+  {
+   "name": "offline: page reloads with no network",
+   "ok": true,
+   "detail": "offline_ok=True"
+  },
+  {
+   "name": "mobile: title fits the phone viewport",
+   "ok": true,
+   "detail": "overflow=False"
+  },
+  {
+   "name": "mobile: run starts on touch",
+   "ok": true,
+   "detail": "playing"
+  },
+  {
+   "name": "mobile: tap steers the comet (touch pointer)",
+   "ok": true,
+   "detail": "player=(450,950) tap=(450,950)"
+  }
+ ]
+}

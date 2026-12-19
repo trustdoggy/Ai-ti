@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>CLOSE CALL — 60-second clutch arcade</title>
+  <meta name="description" content="CLOSE CALL is a 60-second esports clutch arcade for event booths: dodge telegraphed strikes, graze the edge of every hit box for points, and climb the offline leaderboard.">
+  <meta name="theme-color" content="#04060f">
+  <meta property="og:title" content="CLOSE CALL — 60-second clutch arcade">
+  <meta property="og:description" content="Graze the edge. Own the clutch. A booth-ready esports mini-game built for the Cloud9 × JetBrains Sky's The Limit Hackathon 2026.">
+  <meta property="og:image" content="./assets/og-card.png">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-screen="title" data-mode="game">
+<div id="app">
+  <canvas id="arena" aria-label="CLOSE CALL game arena"></canvas>
+
+  <!-- ============================== HUD ============================== -->
+  <div id="hud" class="hud">
+    <div class="hud-left">
+      <div class="hud-label">SCORE</div>
+      <div id="hud-score" class="hud-score">000000</div>
+      <div id="hud-chain" class="hud-chain">CHAIN <b>0</b></div>
+      <div class="chain-bar"><i id="hud-chain-fill"></i></div>
+    </div>
+    <div class="hud-center">
+      <div id="hud-phase" class="hud-phase">WARM UP</div>
+      <div id="hud-time" class="hud-time">1:00</div>
+      <div id="hud-sub" class="hud-sub">UNTIL OVERTIME</div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-label">SHIELDS</div>
+      <div id="hud-hp" class="hud-hp" aria-label="shields remaining"></div>
+      <div class="hud-meta">SEED <b id="hud-seed">····</b></div>
+    </div>
+  </div>
+
+  <!-- ============================== TITLE ============================== -->
+  <section id="screen-title" class="screen screen-title" aria-label="Title screen">
+    <div class="title-top">
+      <span class="chip">SKY'S THE LIMIT 2026 · CATEGORY 3 — EVENT MINI GAME</span>
+      <span class="chip chip-seed">TODAY'S SEED <b id="title-seed">····</b> · <span id="title-date">————</span></span>
+    </div>
+
+    <div class="title-main">
+      <svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#36e7ff"/><stop offset="1" stop-color="#8e6bff"/>
+          </linearGradient>
+          <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff3d9a"/><stop offset="1" stop-color="#ffb13d"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="46" fill="none" stroke="url(#lg)" stroke-width="2.5" opacity=".9"/>
+        <path d="M60 6 v18 M60 96 v18 M6 60 h18 M96 60 h18" stroke="url(#lg)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M30 60 L48 40 L48 80 Z" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M90 60 L72 40 L72 80 Z" fill="none" stroke="url(#lg2)" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="60" cy="60" r="6" fill="#fff"/>
+        <circle cx="60" cy="60" r="18" fill="none" stroke="#c6ff4a" stroke-width="1.5" stroke-dasharray="3 5"/>
+      </svg>
+
+      <h1 class="wordmark"><span>CLOSE</span><span class="accent">CALL</span></h1>
+      <p class="tagline">Graze the edge. Own the clutch.</p>
+      <p class="lede">A 60-second clutch arcade. Survive the storm of telegraphed strikes — but points only come from <b>dancing just outside the hit box</b>. Get close, stay alive, top the booth board.</p>
+
+      <div class="title-actions">
+        <button id="btn-play" class="btn btn-primary" type="button"><span class="btn-glyph">▶</span> PLAY <small>60 SEC</small></button>
+        <button id="btn-how" class="btn" type="button">HOW TO PLAY</button>
+        <button id="btn-board" class="btn" type="button">LEADERBOARD</button>
+      </div>
+
+      <div class="title-secondary">
+        <button id="btn-board-window" class="link-btn" type="button">↗ Open scoreboard window <small>for the second monitor</small></button>
+        <div class="toggles">
+          <button id="toggle-sound" class="toggle" aria-pressed="true" type="button">SOUND <b>ON</b></button>
+          <button id="toggle-flash" class="toggle" aria-pressed="false" type="button">REDUCE FLASH <b>OFF</b></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="title-foot">
+      <div class="foot-best"><span>BEST TODAY</span><b id="title-best">— — —</b></div>
+      <div class="foot-hint">Mouse / touch to move · WASD or arrows work too · P pause · M mute</div>
+      <div class="foot-ver">v1.0 · offline-ready</div>
+    </div>
+  </section>
+
+  <!-- ============================== HOW TO PLAY ============================== -->
+  <section id="screen-how" class="screen screen-modal" aria-label="How to play">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="kicker">HOW TO PLAY</span>
+        <h2>One rule: <em>closer is better.</em></h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-card">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="#36e7ff" stroke-width="2"/><path d="M42 42 l12 12" stroke="#36e7ff" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#fff"/></svg>
+          <h3>MOVE</h3>
+          <p>Your comet follows the mouse — or drag on a touchscreen. WASD / arrow keys work too.</p>
+        </div>
+        <div class="how-card">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="12" fill="none" stroke="#ff3d9a" stroke-width="2.5"/><circle cx="32" cy="32" r="22" fill="none" stroke="#c6ff4a" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="32" cy="32" r="4" fill="#fff"/></svg>
+          <h3>GRAZE</h3>
+          <p>Skim the green ring around every strike. Each graze scores more than the last — <b>go cold for 2.4s</b> and the chain resets to zero.</p>
+        </div>
+        <div class="how-card">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 46 L32 14 L50 46 Z" fill="none" stroke="#ffb13d" stroke-width="3" stroke-linejoin="round"/><path d="M24 44 h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+          <h3>SURVIVE</h3>
+          <p>Three shields. A direct hit costs one shield and resets your chain. Survive to 0:00 for a bonus — then <b>OVERTIME</b> doubles graze points until you fall.</p>
+        </div>
+      </div>
+      <div class="how-strip">
+        <span><i class="dot dot-beam"></i> BEAM — a line, fires after it charges</span>
+        <span><i class="dot dot-blast"></i> BLAST — step out of the circle</span>
+        <span><i class="dot dot-snipe"></i> SNIPE — locks on, then fires</span>
+        <span><i class="dot dot-sweep"></i> SWEEP — a rotating arm</span>
+        <span><i class="dot dot-spark"></i> SPARK — a slow seeker</span>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-how-close" class="btn btn-primary" type="button">GOT IT</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== COUNTDOWN ============================== -->
+  <section id="screen-count" class="screen screen-count" aria-live="polite">
+    <div class="count-kicker">GET READY</div>
+    <div id="count-number" class="count-number">3</div>
+    <div class="count-tip">Move to dodge · get close to score</div>
+  </section>
+
+  <!-- ============================== PAUSE ============================== -->
+  <section id="screen-pause" class="screen screen-modal" aria-label="Paused">
+    <div class="modal-card modal-small">
+      <div class="modal-head">
+        <span class="kicker">PAUSED</span>
+        <h2>The arena waits.</h2>
+      </div>
+      <div class="modal-actions modal-actions-col">
+        <button id="btn-resume" class="btn btn-primary" type="button">RESUME <small>P</small></button>
+        <button id="btn-restart" class="btn" type="button">RESTART RUN</button>
+        <button id="btn-quit" class="btn" type="button">QUIT TO TITLE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== GAME OVER ============================== -->
+  <section id="screen-over" class="screen screen-over" aria-label="Run complete">
+    <div class="over-wrap">
+      <div class="over-main">
+        <div class="kicker" id="over-kicker">RUN COMPLETE</div>
+        <div class="over-score-row">
+          <div>
+            <div class="hud-label">FINAL SCORE</div>
+            <div id="over-score" class="over-score">0</div>
+          </div>
+          <div class="rank-badge">
+            <span class="hud-label">RANK</span>
+            <b id="over-rank">SPECTATOR</b>
+            <small id="over-rank-note">—</small>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat"><span>TIME</span><b id="stat-time">0.0s</b></div>
+          <div class="stat"><span>GRAZES</span><b id="stat-grazes">0</b></div>
+          <div class="stat"><span>MAX CHAIN</span><b id="stat-chain">0</b></div>
+          <div class="stat"><span>CLOSEST CALL</span><b id="stat-close">—</b></div>
+        </div>
+
+        <div id="name-entry" class="name-entry" hidden>
+          <div class="name-label"><span class="pulse-dot"></span> NEW BOARD ENTRY — ENTER YOUR INITIALS</div>
+          <div class="name-slots" id="name-slots"><span class="slot">A</span><span class="slot">A</span><span class="slot">A</span></div>
+          <div class="keypad" id="keypad" role="group" aria-label="Initials keypad"></div>
+          <div class="name-hint">Type on the keyboard, or tap the letters · Enter to confirm</div>
+        </div>
+
+        <div class="over-actions">
+          <button id="btn-again" class="btn btn-primary" type="button"><span class="btn-glyph">↻</span> PLAY AGAIN <small>R</small></button>
+          <button id="btn-over-board" class="btn" type="button">LEADERBOARD</button>
+          <button id="btn-card" class="btn" type="button">SAVE HIGHLIGHT CARD</button>
+          <button id="btn-title" class="btn" type="button">TITLE</button>
+        </div>
+        <div class="over-auto" id="over-auto"></div>
+      </div>
+
+      <aside class="over-side">
+        <div class="side-head"><span>ARENA REPORT</span><b id="side-seed">SEED ····</b></div>
+        <div id="over-board" class="mini-board"></div>
+        <div class="side-note">Same daily seed for everyone at the booth — the board resets every day.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================== LEADERBOARD OVERLAY ============================== -->
+  <section id="screen-board" class="screen screen-modal" aria-label="Leaderboard">
+    <div class="modal-card modal-board">
+      <div class="modal-head board-head">
+        <div>
+          <span class="kicker">BOOTH LEADERBOARD</span>
+          <h2>TODAY'S TOP 10</h2>
+        </div>
+        <div class="board-tabs">
+          <button id="tab-today" class="tab is-active" type="button">TODAY</button>
+          <button id="tab-all" class="tab" type="button">ALL-TIME</button>
+        </div>
+      </div>
+      <div class="board-meta"><span>SEED <b id="board-seed">····</b></span><span id="board-day">2026-12-19</span></div>
+      <div id="board-list" class="board-list"></div>
+      <div class="modal-actions">
+        <button id="btn-board-close" class="btn btn-primary" type="button">CLOSE</button>
+        <button id="btn-board-window2" class="btn" type="button">↗ OPEN SCOREBOARD WINDOW</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== BOARD-ONLY WINDOW ============================== -->
+  <section id="board-stage" class="board-stage" aria-label="Scoreboard for second monitor">
+    <header class="stage-head">
+      <div class="stage-brand">
+        <svg class="logo-mark small" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#36e7ff" stroke-width="3"/>
+          <path d="M30 60 L48 40 L48 80 Z" fill="none" stroke="#36e7ff" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M90 60 L72 40 L72 80 Z" fill="none" stroke="#ff3d9a" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="60" cy="60" r="6" fill="#fff"/>
+        </svg>
+        <div><div class="stage-title">CLOSE CALL</div><div class="stage-sub">BOOTH SCOREBOARD · SKY'S THE LIMIT 2026</div></div>
+      </div>
+      <div class="stage-seed"><span>TODAY'S SEED</span><b id="stage-seed">····</b><small id="stage-date">2026-12-19</small></div>
+    </header>
+    <main class="stage-main">
+      <h2 class="stage-h">TODAY'S TOP 10</h2>
+      <ol id="stage-list" class="stage-list"></ol>
+      <div id="stage-empty" class="stage-empty" hidden>NO RUNS YET — BE THE FIRST ON THE BOARD</div>
+    </main>
+    <footer class="stage-foot">
+      <div class="stage-tip"><b>MOVE</b> with the mouse · <b>GRAZE</b> the green ring to score · <b>3 shields</b>, then OVERTIME doubles points</div>
+      <div class="stage-marquee" id="stage-marquee">STEP UP · 60 SECONDS · TOP THE BOARD</div>
+    </footer>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "CLOSE CALL — 60-second clutch arcade",
+  "short_name": "CLOSE CALL",
+  "description": "A booth-ready esports mini-game: dodge telegraphed strikes, graze the edge of every hit box for points, and climb the daily offline leaderboard.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#04060f",
+  "theme_color": "#04060f",
+  "categories": ["games", "sports"],
+  "icons": [
+    { "src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
