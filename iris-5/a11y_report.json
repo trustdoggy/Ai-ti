@@ -1,6 +1,6 @@
 {
  "suite": "Handnote accessibility audit (Playwright + Chromium)",
- "ranAt": "2026-12-19 18:00:03",
+ "ranAt": "2026-12-19 18:05:55",
  "passed": 64,
  "total": 64,
  "console": [],

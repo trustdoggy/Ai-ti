@@ -78,6 +78,12 @@ const state = {
 // Backend selection
 // ---------------------------------------------------------------------------
 async function detectServer() {
+  // A static host (GitHub Pages) has no /api/config — skip the request there so
+  // the console stays clean. server.mjs answers /api/config on any other host.
+  const host = window.location.hostname || '';
+  if (host.endsWith('github.io') || window.location.protocol === 'file:') {
+    return { live: false, keySource: null };
+  }
   try {
     const res = await fetch('/api/config', { cache: 'no-store' });
     if (!res.ok) return { live: false, keySource: null };

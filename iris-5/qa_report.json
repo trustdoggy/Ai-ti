@@ -1,6 +1,6 @@
 {
  "suite": "Handnote demo-mode QA (Playwright + Chromium)",
- "ranAt": "2026-12-19 18:00:26",
+ "ranAt": "2026-12-19 18:05:42",
  "passed": 50,
  "total": 50,
  "console": [],

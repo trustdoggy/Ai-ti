@@ -1,6 +1,6 @@
 {
  "suite": "Handnote LIVE-mode QA with mocked Sign-Speak API (Playwright)",
- "ranAt": "2026-12-19 18:00:37",
+ "ranAt": "2026-12-19 18:05:52",
  "passed": 35,
  "total": 35,
  "console": [],
@@ -48,7 +48,7 @@
   {
    "name": "sign: Idempotency-Key sent on the create call",
    "ok": true,
-   "detail": "928f0683-42ef-463e-b1d2-4bbf7c482d81"
+   "detail": "5ff1e3dd-2be7-451a-97e3-bd4073f3d50a"
   },
   {
    "name": "sign: multipart put purpose before file",
@@ -73,7 +73,7 @@
   {
    "name": "sign: real request ids appear in the trace",
    "ok": true,
-   "detail": "\n      Sign-Speak API requests for this note\n      StepRequestStatusTimeRequest id\n      \n        Upload clip\n        POST /v1/filesfile file_live_1 · processing\n        201\n        21 ms\n        req_"
+   "detail": "\n      Sign-Speak API requests for this note\n      StepRequestStatusTimeRequest id\n      \n        Upload clip\n        POST /v1/filesfile file_live_1 · processing\n        201\n        12 ms\n        req_"
   },
   {
    "name": "sign: trace is not labelled simulated",
