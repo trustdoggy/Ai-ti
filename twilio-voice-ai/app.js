@@ -852,6 +852,7 @@ if (SR) {
     renderCase(publicCase(cases[0]));
     activeSession = { case: cases[0], closed: true };
   }
+  if (document.querySelector('meta[name="iw-static"]')) return; // static GitHub Pages build: simulator only
   try {
     const res = await fetch('/api/config', { headers: { accept: 'application/json' } });
     if (res.ok) {
