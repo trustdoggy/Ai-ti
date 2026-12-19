@@ -1,6 +1,6 @@
 {
  "suite": "CLOSE CALL QA",
- "ranAt": "2026-12-19 16:11:34",
+ "ranAt": "2026-12-19 16:25:27",
  "passed": 59,
  "total": 59,
  "console": [],
@@ -78,7 +78,7 @@
   {
    "name": "graze: closest-call clearance tracked",
    "ok": true,
-   "detail": "15.012863699063885"
+   "detail": "15.008629413481927"
   },
   {
    "name": "hazard: multiple hazard kinds seen",
@@ -88,7 +88,7 @@
   {
    "name": "render: sustained frame rate (headless software GL)",
    "ok": true,
-   "detail": "60.4 fps over 2.5s"
+   "detail": "60.3 fps over 2.5s"
   },
   {
    "name": "hud: score text matches state",
@@ -168,7 +168,7 @@
   {
    "name": "initials: Enter saves the run to the offline board",
    "ok": true,
-   "detail": "[{\"id\": \"mxu2w6rm-cymjl\", \"name\": \"KYL\", \"score\": 827, \"chain\": 9, \"time\": 25, \"grazes\": 9, \"closest\": 15, \"seedCode\": \"IQHO\", \"day\": \"2026-12-19\", \"ts\": 1797664273474}]"
+   "detail": "[{\"id\": \"mxu3e1gs-wwfkz\", \"name\": \"KYL\", \"score\": 827, \"chain\": 9, \"time\": 25, \"grazes\": 9, \"closest\": 15, \"seedCode\": \"IQHO\", \"day\": \"2026-12-19\", \"ts\": 1797665106412}]"
   },
   {
    "name": "initials: mini board highlights the saved row",
@@ -238,7 +238,7 @@
   {
    "name": "overtime: triggers at 60s",
    "ok": true,
-   "detail": "elapsed=60.01"
+   "detail": "elapsed=60.02"
   },
   {
    "name": "overtime: HUD switches to OVERTIME",

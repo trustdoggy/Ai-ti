@@ -5,6 +5,10 @@
 A 60-second clutch arcade built for esports event booths — submitted to the
 **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026**, Category 3: Event Mini Game.
 
+**Play:** https://trustdoggy.github.io/Ai-ti/cloud9-skys-limit/ ·
+**Scoreboard window:** https://trustdoggy.github.io/Ai-ti/cloud9-skys-limit/?board=1 ·
+**Demo video:** https://youtu.be/xc1KZOj7ZT8 (1:51, English)
+
 > **The idea in one line:** you survive by dodging, but you only *score* by
 > grazing — skimming the green ring at the edge of every hit box. Closer is better.
 
