@@ -57,13 +57,8 @@ After the clean-up the Playwright QA suite was re-run: **59 / 59 checks passed**
 
 ## Additional JetBrains tools
 
-> **Note for the entrant (remove before submitting):** the build above was
-> produced in a headless sandbox with PyCharm Community Edition only. If you
-> also open the project in a JetBrains IDE (WebStorm / IntelliJ IDEA / PyCharm),
-> run AI Coding Agent **Junie** or **JetBrains Air** on it, commit the `.idea`,
-> `.junie` or `.air` folder, and describe what each one did here — for example:
->
-> - *WebStorm 2025.x* — opened the project, reviewed the ES modules, ran the QA
->   suite from the IDE terminal, committed the `.idea/` project folder.
-> - *Junie / JetBrains Air* — e.g. asked to add a feature or review the hazard
->   pool; describe what it produced.
+This build was produced in a headless Linux sandbox, and the JetBrains tool
+used on it was **PyCharm Community Edition 2025.3** (its inspection runner),
+described above. No other JetBrains IDE, no AI Coding Agent **Junie**, and no
+**JetBrains Air** were used on this project, so none is claimed here; for the
+same reason no `.idea/`, `.junie/` or `.air/` project folder is committed.
