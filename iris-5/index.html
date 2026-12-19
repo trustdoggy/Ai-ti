@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handnote — family voice notes in ASL and voice</title>
+  <meta name="description" content="Handnote is an ASL-first family voice note app. Mina signs and Sign-Speak IRIS 5 turns it into English text and a voice note; Grandma speaks and her reply comes back as a signing avatar video.">
+  <meta name="theme-color" content="#0F5C57">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the conversation</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#0F5C57"/><g fill="#F6C85F"><rect x="22" y="20" width="5" height="20" rx="2.5"/><rect x="28.5" y="14" width="5" height="26" rx="2.5"/><rect x="35" y="16" width="5" height="24" rx="2.5"/><rect x="41.5" y="22" width="5" height="18" rx="2.5"/><rect x="15" y="30" width="5" height="14" rx="2.5" transform="rotate(-28 17.5 37)"/><rect x="22" y="36" width="24" height="16" rx="8"/></g></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Handnote</span>
+        <span class="brand-tag">Family voice notes, in everyone’s language</span>
+      </span>
+    </div>
+    <nav class="header-actions" aria-label="Site">
+      <span id="mode-badge" class="badge badge-demo">Demo mode · simulated</span>
+      <button id="btn-text-scale" class="btn btn-ghost" type="button" aria-label="Make all text larger"><span class="a11y-glyph" aria-hidden="true">A+</span><span class="btn-label">Text</span></button>
+      <button id="btn-how" class="btn btn-ghost" type="button">How it works</button>
+      <button id="btn-connect" class="btn btn-primary" type="button">Connect Sign-Speak</button>
+    </nav>
+  </header>
+
+  <main id="main" class="layout">
+    <section class="thread-head" aria-labelledby="thread-title">
+      <p class="eyebrow">The Alvarez family · one thread</p>
+      <h1 id="thread-title">The Alvarez family</h1>
+      <p class="thread-sub" id="thread-sub">Grandma Rose speaks. Mina signs. Everyone gets the note in their own language.</p>
+      <ul class="people" id="people-list" aria-label="People in this thread"></ul>
+    </section>
+
+    <section aria-label="Notes in this thread">
+      <ol id="thread" class="thread"></ol>
+      <p id="thread-empty" class="empty" hidden>No notes yet. Record the first one below.</p>
+    </section>
+
+    <section class="composer" aria-labelledby="composer-title">
+      <h2 id="composer-title" class="composer-title">Add to the family thread</h2>
+      <p id="composer-hint" class="composer-hint">No key needed — this demo replays sample notes and simulates every step. Connect Sign-Speak to run the real API.</p>
+      <div class="composer-actions">
+        <button id="btn-sign" class="composer-btn composer-btn-sign" type="button">
+          <span class="composer-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg></span>
+          <span class="composer-text"><strong>Sign a note</strong><span>Mina signs on camera → IRIS 5 writes it in English and speaks it for Grandma.</span></span>
+        </button>
+        <button id="btn-voice" class="composer-btn composer-btn-voice" type="button">
+          <span class="composer-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg></span>
+          <span class="composer-text"><strong>Voice note</strong><span>Grandma talks → Sign-Speak turns her words into a video that signs back.</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="under-the-hood" class="hood" aria-labelledby="hood-title">
+      <div class="hood-head">
+        <h2 id="hood-title">Under the hood</h2>
+        <p id="hood-mode-text" class="hood-mode">Demo mode: the steps and timings below are simulated samples. Live mode shows the real Sign-Speak requests for each note.</p>
+      </div>
+      <div class="hood-grid">
+        <div class="hood-card">
+          <h3>One note, four Sign-Speak endpoints</h3>
+          <ol class="flow">
+            <li><span class="flow-k">Sign → text</span> <code>POST /v1/files</code> → <code>POST /v1/sign/translations</code> with <code>iris.5.glance</code> (IRIS 5) → <code>GET /v1/sign/translations/{id}</code></li>
+            <li><span class="flow-k">Text → voice</span> <code>POST /v1/audio/speech</code> (<code>tts.1</code>) returns an MP3 voice note for hearing relatives</li>
+            <li><span class="flow-k">Voice → text</span> <code>POST /v1/audio/transcriptions</code> (<code>asr.1</code>) understands Grandma’s voice note</li>
+            <li><span class="flow-k">Text → sign</span> <code>POST /v1/sign/generations</code> (<code>slg.3.md</code> + <code>v2-subject-2</code> avatar) returns a signing video</li>
+            <li><span class="flow-k">Getting better</span> <code>POST /v1/feedback</code> rates or corrects any segment; <code>GET /v1/usage</code> shows credits</li>
+          </ol>
+          <p class="hood-note">Each note’s <em>How this was made</em> panel lists the exact requests, status codes, request ids and timings.</p>
+        </div>
+        <div class="hood-card">
+          <h3>Session activity</h3>
+          <div class="table-wrap">
+            <table class="activity">
+              <caption class="sr-only">Sign-Speak API requests made in this session</caption>
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col">Endpoint</th><th scope="col">Status</th><th scope="col">Time</th></tr>
+              </thead>
+              <tbody id="activity-body"></tbody>
+            </table>
+          </div>
+          <p id="activity-empty" class="muted">No API calls yet in this session.</p>
+          <div class="stats" id="usage-cards" aria-label="Estimated spend"></div>
+          <p class="hood-note">Costs are estimates from Sign-Speak’s published list rates (1 credit = $0.25). Billing figures live in <code>GET /v1/usage</code>.</p>
+        </div>
+      </div>
+      <p class="hood-reset"><button id="btn-reset-demo" class="btn btn-ghost btn-sm" type="button">Reset this thread to the demo notes</button></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Handnote</strong> · built for The IRIS 5 Hackathon (Sign-Speak) · MIT License · <a href="./README.md">README</a></p>
+    <p class="muted">No server of our own: demo notes are simulated in your browser; live notes go only to api.sign-speak.com.</p>
+  </footer>
+
+  <!-- ================= Sign dialog ================= -->
+  <dialog id="dlg-sign" class="dialog" aria-labelledby="sign-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="sign-title">Sign a note</h2>
+        <button class="dialog-close" type="button" data-close="dlg-sign" aria-label="Close sign a note dialog">✕</button>
+      </div>
+      <p id="sign-demo-note" class="notice" hidden>Demo mode — your clip stays on this device. The transcript and timings are a simulated sample.</p>
+
+      <div class="recorder">
+        <div class="rec-frame">
+          <video id="sign-preview" class="rec-video" playsinline muted hidden></video>
+          <div id="sign-camera-placeholder" class="rec-placeholder">
+            <span class="rec-placeholder-glyph" aria-hidden="true">🤟</span>
+            <p id="sign-camera-text">Starting the camera… if it stays off, upload a video or use a sample clip below.</p>
+          </div>
+          <span id="record-timer" class="rec-timer" hidden>0:00</span>
+        </div>
+        <div class="rec-controls">
+          <button id="btn-record" class="btn btn-primary" type="button" disabled>Start recording</button>
+          <label class="file-btn btn btn-ghost" for="sign-file">Upload a video
+            <input id="sign-file" class="sr-only" type="file" accept="video/*">
+          </label>
+          <button id="btn-retake" class="btn btn-ghost" type="button" hidden>Retake</button>
+        </div>
+        <p id="sign-source-note" class="muted small" role="status"></p>
+        <div class="field">
+          <label for="demo-clip">Or use a demo sample clip</label>
+          <select id="demo-clip"></select>
+        </div>
+      </div>
+
+      <p id="sign-error" class="error-box" role="alert" hidden></p>
+      <ol id="sign-steps" class="steps" aria-label="Steps"></ol>
+
+      <div class="dialog-foot">
+        <button id="btn-sign-cancel" class="btn btn-ghost" type="button">Cancel</button>
+        <button id="btn-sign-send" class="btn btn-primary" type="button">Send as sign note</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================= Reply (voice note) dialog ================= -->
+  <dialog id="dlg-reply" class="dialog" aria-labelledby="reply-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="reply-title">Leave a voice note</h2>
+        <button class="dialog-close" type="button" data-close="dlg-reply" aria-label="Close voice note dialog">✕</button>
+      </div>
+      <p class="muted">Grandma Rose speaks English. Handnote transcribes her words and makes a video that signs them back to Mina.</p>
+
+      <div class="field" id="reply-demo-row">
+        <label for="demo-voice">Demo sample voice note (optional)</label>
+        <select id="demo-voice"></select>
+      </div>
+
+      <div class="field">
+        <label for="reply-text">Your message</label>
+        <textarea id="reply-text" rows="3" maxlength="10000" placeholder="Type what Grandma would say, or record her voice below."></textarea>
+        <p class="muted small">Up to 10,000 characters. <span id="reply-count">0</span> used.</p>
+      </div>
+
+      <div class="rec-controls" id="voice-record-row" hidden>
+        <button id="btn-record-voice" class="btn btn-ghost" type="button">Record voice</button>
+        <span id="voice-timer" class="mono" hidden>0:00</span>
+        <span id="voice-status" class="muted small" role="status"></span>
+      </div>
+
+      <p id="reply-error" class="error-box" role="alert" hidden></p>
+      <ol id="reply-steps" class="steps" aria-label="Steps"></ol>
+
+      <div class="dialog-foot">
+        <button id="btn-reply-cancel" class="btn btn-ghost" type="button">Cancel</button>
+        <button id="btn-reply-send" class="btn btn-primary" type="button">Send as voice note</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================= Connect dialog ================= -->
+  <dialog id="dlg-connect" class="dialog" aria-labelledby="connect-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="connect-title">Connect Sign-Speak</h2>
+        <button class="dialog-close" type="button" data-close="dlg-connect" aria-label="Close connect dialog">✕</button>
+      </div>
+
+      <p id="connect-status" class="notice" role="status" aria-live="polite"></p>
+
+      <fieldset class="mode-field">
+        <legend>Mode</legend>
+        <label class="radio"><input type="radio" name="mode" id="mode-demo" value="demo"> <span><strong>Demo mode</strong> — sample notes, simulated steps, no key.</span></label>
+        <label class="radio"><input type="radio" name="mode" id="mode-live" value="live"> <span><strong>Live mode</strong> — the real Sign-Speak API.</span></label>
+      </fieldset>
+
+      <div class="field">
+        <label for="api-key">Sign-Speak API key</label>
+        <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="s8k_sk_… (secret) or s8k_pk_… (publishable)">
+        <p class="muted small" id="key-help">A publishable key (<code>s8k_pk_…</code>) is the right fit for this public page. A secret key (<code>s8k_sk_…</code>) works too, but it is meant for your own server — the same browser page is safer with the included <code>server.mjs</code> proxy. The key is sent only to api.sign-speak.com.</p>
+        <label class="check"><input type="checkbox" id="remember-key" checked> Remember this key on this device (otherwise only this tab)</label>
+      </div>
+
+      <div class="settings-grid">
+        <div class="field">
+          <label for="model-select">IRIS 5 model</label>
+          <select id="model-select"></select>
+        </div>
+        <div class="field">
+          <label for="avatar-select">Signing avatar</label>
+          <select id="avatar-select"></select>
+        </div>
+        <div class="field">
+          <label for="voice-select">Voice for text-to-speech</label>
+          <select id="voice-select"></select>
+        </div>
+      </div>
+
+      <div class="usage-box">
+        <div class="usage-head">
+          <h3>Your Sign-Speak usage</h3>
+          <button id="btn-check-usage" class="btn btn-ghost btn-sm" type="button">Check usage</button>
+        </div>
+        <p id="usage-report" class="muted small">Live mode with a secret key can read <code>GET /v1/usage</code> here.</p>
+      </div>
+
+      <p id="connect-error" class="error-box" role="alert" hidden></p>
+
+      <div class="dialog-foot wrap">
+        <button id="btn-connect-forget" class="btn btn-ghost btn-sm" type="button">Forget key</button>
+        <span class="spacer"></span>
+        <button id="btn-connect-demo" class="btn btn-ghost" type="button">Use demo mode</button>
+        <button id="btn-connect-save" class="btn btn-primary" type="button">Test &amp; save</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================= How it works dialog ================= -->
+  <dialog id="dlg-how" class="dialog dialog-wide" aria-labelledby="how-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="how-title">How Handnote works</h2>
+        <button class="dialog-close" type="button" data-close="dlg-how" aria-label="Close how it works dialog">✕</button>
+      </div>
+      <p><strong>Nine in ten deaf children are born to hearing parents</strong> (NIDCD). Most of those parents never learn ASL fluently, so family life is often a stream of spoken sentences a Deaf person cannot follow — researchers call it the <em>dinner table syndrome</em> (Hall et al., PLOS ONE, 2018: deaf adults with hearing parents were 17.6× more likely to report missing family conversations).</p>
+      <p>Handnote gives a family one thread where nobody has to switch language: <strong>Mina signs</strong> → <strong>IRIS 5</strong> turns her ASL into English text and a voice note for Grandma. <strong>Grandma speaks</strong> → speech-to-text and a Sign-Speak avatar turn her words into a signing video for Mina.</p>
+      <h3>Each note, end to end</h3>
+      <ol class="how-list">
+        <li><strong>Sign note (record → text → voice).</strong> The clip is uploaded with <code>POST /v1/files</code> (purpose=input), then <code>POST /v1/sign/translations</code> with <code>model: iris.5.glance</code> reads the signs. The completed translation gives <code>text</code>, timed <code>segments</code> and an SRT caption file. <code>POST /v1/audio/speech</code> turns the text into an MP3 voice note.</li>
+        <li><strong>Voice note (voice → text → sign).</strong> A recorded voice note goes through <code>POST /v1/audio/transcriptions</code> (<code>asr.1</code>). The text — or the transcript of a typed message — goes to <code>POST /v1/sign/generations</code> (<code>slg.3.md</code>, avatar <code>v2-subject-2</code>, 720p, solid backdrop). The result is an MP4 of a signing avatar, with the timing of every signed segment.</li>
+        <li><strong>Getting better.</strong> Every transcript segment can be rated or corrected with <code>POST /v1/feedback</code>.</li>
+      </ol>
+      <h3>Demo mode vs live mode</h3>
+      <p><strong>Demo mode</strong> (the default, no key): the four sample notes and every step are replayed from bundled data and marked “simulated”. Nothing is uploaded. <strong>Live mode</strong>: add a Sign-Speak API key in <em>Connect Sign-Speak</em>, or run the included <code>node server.mjs</code> with <code>SIGN_SPEAK_API_KEY</code> set on your server. Every request then goes to <code>https://api.sign-speak.com/v1</code> and the <em>How this was made</em> panel shows real request ids, status codes and timings.</p>
+      <h3>Accessibility</h3>
+      <p>Video-first, keyboard operable, WCAG-AA colour contrast, live-region announcements for every step, visible captions for all media, a text-size control and reduced-motion support. Details in <code>docs/ACCESSIBILITY.md</code>.</p>
+      <p class="muted small">Sources: NIDCD, <a href="https://www.nidcd.nih.gov/health/american-sign-language">American Sign Language</a>; Hall, Smith, Sutter, DeWindt &amp; Dye (2018), <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0202169">PLOS ONE 13(9): e0202169</a>.</p>
+      <div class="dialog-foot">
+        <a class="btn btn-ghost" href="https://www.sign-speak.com/hackathon" target="_blank" rel="noopener">The IRIS 5 Hackathon ↗</a>
+        <button class="btn btn-primary" type="button" data-close="dlg-how">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Handnote needs JavaScript to record and show notes.</p></noscript>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

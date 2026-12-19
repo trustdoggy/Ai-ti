@@ -1,0 +1,15 @@
+{
+  "name": "handnote",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Handnote — ASL-first family voice notes built with the Sign-Speak API (IRIS 5).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.js"
+  }
+}

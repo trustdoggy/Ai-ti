@@ -1,0 +1,259 @@
+{
+ "suite": "Handnote demo-mode QA (Playwright + Chromium)",
+ "ranAt": "2026-12-19 18:00:26",
+ "passed": 50,
+ "total": 50,
+ "console": [],
+ "results": [
+  {
+   "name": "boot: page title",
+   "ok": true,
+   "detail": "Handnote — family voice notes in ASL and voice"
+  },
+  {
+   "name": "boot: h1 heading",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "boot: demo badge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "boot: four demo notes rendered",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "boot: two people chips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "boot: every note has a transcript with segments",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "name": "boot: skip link points to #main",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "boot: no console errors or page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "playback: stage marks playing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "playback: caption advances to the next segment",
+   "ok": true,
+   "detail": "Are you free for lunch on Saturday?"
+  },
+  {
+   "name": "playback: active segment follows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "playback: pause stops the preview",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "segment: click highlights the line",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "segment: caption shows the clicked line",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "copy: transcript on the clipboard",
+   "ok": true,
+   "detail": "Thank you for the package, Grandma. I got it yesterday and I"
+  },
+  {
+   "name": "srt: download filename",
+   "ok": true,
+   "detail": "handnote-demo_note_2.srt"
+  },
+  {
+   "name": "srt: file has 3 numbered cues",
+   "ok": true,
+   "detail": "1\\n00:00:00,000 --> 00:00:03,100\\nThank you for the package, Grandma.\\n\\n2\\n00:00:03,"
+  },
+  {
+   "name": "feedback: demo acknowledges locally",
+   "ok": true,
+   "detail": "Thanks — saved in this demo. Live mode sends POST /v1/feedback to Sign-Speak."
+  },
+  {
+   "name": "trace: five simulated requests listed",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "trace: estimated cost shown and labelled simulated",
+   "ok": true,
+   "detail": "Estimated cost: $0.024 · 0.10 credits at list rates · Simulated demo note — no request was sent."
+  },
+  {
+   "name": "sign dialog: opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sign dialog: demo notice visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sign dialog: retake hidden before recording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sign flow: dialog closed after success",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sign flow: note uses the chosen sample transcript",
+   "ok": true,
+   "detail": "['Grandma, can you send me the kimchi recipe?', 'I want to make it for my friends.']"
+  },
+  {
+   "name": "sign flow: note chip names IRIS 5 model",
+   "ok": true,
+   "detail": "SIGN → TEXT · IRIS 5 · iris.5.glance"
+  },
+  {
+   "name": "sign flow: note has 5 trace rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sign flow: composer note added to thread (5 notes)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "listen: demo uses the browser voice or explains it",
+   "ok": true,
+   "detail": "Reading the note aloud with the browser voice (demo). Live mode uses Sign-Speak TTS (tts.1)."
+  },
+  {
+   "name": "reply dialog: record voice hidden in demo",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reply dialog: sample fills the textarea",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reply dialog: editing clears the sample choice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reply flow: voice note added with avatar chip",
+   "ok": true,
+   "detail": "VOICE → SIGN · AVATAR · v2-subject-2"
+  },
+  {
+   "name": "reply flow: typed text became timed segments",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "reply flow: trace has generate + render",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "text size: cycles 16px → 20px → 24px → 16px",
+   "ok": true,
+   "detail": "16px,20px,24px,16px"
+  },
+  {
+   "name": "connect: rejects a malformed key",
+   "ok": true,
+   "detail": "That does not look like a Sign-Speak key — keys start with s8k_sk_ (secret) or s8k_pk_ (publishable)."
+  },
+  {
+   "name": "connect: live without a key is refused",
+   "ok": true,
+   "detail": "Enter a Sign-Speak API key to turn on live mode, or choose Demo mode."
+  },
+  {
+   "name": "connect: back to demo keeps the badge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "connect: dialog closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "how: dialog opens with the explanation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "how: Escape closes the dialog",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "persistence: notes survive a reload",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "name": "persistence: saved feedback line is restored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reset: thread returns to four demo notes",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "keyboard: first Tab reaches the skip link",
+   "ok": true,
+   "detail": "skip-link"
+  },
+  {
+   "name": "keyboard: focused skip link shows an outline",
+   "ok": true,
+   "detail": "solid"
+  },
+  {
+   "name": "mobile 390px: no horizontal overflow",
+   "ok": true,
+   "detail": "overflow=0px"
+  },
+  {
+   "name": "mobile 390px: sign dialog fits",
+   "ok": true,
+   "detail": "overflow=0px"
+  },
+  {
+   "name": "console: no errors in any page",
+   "ok": true,
+   "detail": "[]"
+  }
+ ]
+}

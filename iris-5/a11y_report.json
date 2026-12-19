@@ -1,0 +1,329 @@
+{
+ "suite": "Handnote accessibility audit (Playwright + Chromium)",
+ "ranAt": "2026-12-19 18:00:03",
+ "passed": 64,
+ "total": 64,
+ "console": [],
+ "results": [
+  {
+   "name": "[thread] html lang set",
+   "ok": true,
+   "detail": "en"
+  },
+  {
+   "name": "[thread] exactly one visible h1",
+   "ok": true,
+   "detail": "['1:The Alvarez family']"
+  },
+  {
+   "name": "[thread] every button/link has an accessible name",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[thread] every form control is labelled (16 controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[thread] aria-labelledby/describedby references resolve",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[thread] no duplicate ids",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[thread] images/svgs are named or hidden",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[thread] interactive targets ≥ 24×24 px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[thread] text contrast meets WCAG AA (13 gradient texts skipped)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[thread] heading order does not skip a level",
+   "ok": true,
+   "detail": "['1:The Alvarez family', '2:Grandma Rosespeaks', '3:TRANSCRIPT · 21 words', '2:Minasigns ASL', '3:TRANSCRIPT · 19 words · confidence 0.74', '2:Grandma Rosespeaks', '3:TRANSCRIPT · 15 words', '2:Minasigns ASL', '3:TRANSCRIPT · 16 words · confidence 0.71', '2:Add to the family thread', '2:Under the hood', '3:One note, four Sign-Speak endpoints']"
+  },
+  {
+   "name": "[thread] reduced-motion preference is respected",
+   "ok": true,
+   "detail": "prefers-reduced-motion: reduce"
+  },
+  {
+   "name": "[thread with details open] html lang set",
+   "ok": true,
+   "detail": "en"
+  },
+  {
+   "name": "[thread with details open] exactly one visible h1",
+   "ok": true,
+   "detail": "['1:The Alvarez family']"
+  },
+  {
+   "name": "[thread with details open] every button/link has an accessible name",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[thread with details open] every form control is labelled (16 controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[thread with details open] aria-labelledby/describedby references resolve",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[thread with details open] no duplicate ids",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[thread with details open] images/svgs are named or hidden",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[thread with details open] interactive targets ≥ 24×24 px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[thread with details open] text contrast meets WCAG AA (13 gradient texts skipped)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[sign dialog] opens as a modal and moves focus inside",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "[sign dialog] html lang set",
+   "ok": true,
+   "detail": "en"
+  },
+  {
+   "name": "[sign dialog] exactly one visible h1",
+   "ok": true,
+   "detail": "['1:The Alvarez family']"
+  },
+  {
+   "name": "[sign dialog] every button/link has an accessible name",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[sign dialog] every form control is labelled (18 controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[sign dialog] aria-labelledby/describedby references resolve",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[sign dialog] no duplicate ids",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[sign dialog] images/svgs are named or hidden",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[sign dialog] interactive targets ≥ 24×24 px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[sign dialog] text contrast meets WCAG AA (13 gradient texts skipped)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[sign dialog] Escape closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[reply dialog] opens as a modal and moves focus inside",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "[reply dialog] html lang set",
+   "ok": true,
+   "detail": "en"
+  },
+  {
+   "name": "[reply dialog] exactly one visible h1",
+   "ok": true,
+   "detail": "['1:The Alvarez family']"
+  },
+  {
+   "name": "[reply dialog] every button/link has an accessible name",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[reply dialog] every form control is labelled (18 controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[reply dialog] aria-labelledby/describedby references resolve",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[reply dialog] no duplicate ids",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[reply dialog] images/svgs are named or hidden",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[reply dialog] interactive targets ≥ 24×24 px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[reply dialog] text contrast meets WCAG AA (13 gradient texts skipped)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[reply dialog] Escape closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[connect dialog] opens as a modal and moves focus inside",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "[connect dialog] html lang set",
+   "ok": true,
+   "detail": "en"
+  },
+  {
+   "name": "[connect dialog] exactly one visible h1",
+   "ok": true,
+   "detail": "['1:The Alvarez family']"
+  },
+  {
+   "name": "[connect dialog] every button/link has an accessible name",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[connect dialog] every form control is labelled (23 controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[connect dialog] aria-labelledby/describedby references resolve",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[connect dialog] no duplicate ids",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[connect dialog] images/svgs are named or hidden",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[connect dialog] interactive targets ≥ 24×24 px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[connect dialog] text contrast meets WCAG AA (13 gradient texts skipped)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[connect dialog] Escape closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[how dialog] opens as a modal and moves focus inside",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "[how dialog] html lang set",
+   "ok": true,
+   "detail": "en"
+  },
+  {
+   "name": "[how dialog] exactly one visible h1",
+   "ok": true,
+   "detail": "['1:The Alvarez family']"
+  },
+  {
+   "name": "[how dialog] every button/link has an accessible name",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[how dialog] every form control is labelled (16 controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[how dialog] aria-labelledby/describedby references resolve",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[how dialog] no duplicate ids",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[how dialog] images/svgs are named or hidden",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[how dialog] interactive targets ≥ 24×24 px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[how dialog] text contrast meets WCAG AA (13 gradient texts skipped)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[how dialog] Escape closes it",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
