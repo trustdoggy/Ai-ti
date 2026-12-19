@@ -156,7 +156,7 @@ body {
 }
 .input-row input::placeholder { color: #8fa3b6; }
 .input-row input:focus { border-color: var(--gold); background: rgba(255,255,255,.10); }
-.send { font: inherit; font-weight: 600; font-size: 13.5px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--gold); color: var(--ink); cursor: pointer; }
+.send { font: inherit; font-weight: 600; font-size: 13.5px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--gold); color: var(--ink); cursor: pointer; white-space: nowrap; flex-shrink: 0; }
 .send:hover { filter: brightness(1.06); }
 .interrupt-row { display: flex; gap: 6px; }
 .interrupt, .hangup {
