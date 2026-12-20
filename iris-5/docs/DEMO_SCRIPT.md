@@ -1,5 +1,16 @@
 # Handnote — 2:30 demo video script (for the IRIS 5 Hackathon submission)
 
+> **Recorded 2026-12-20.** The final 2:35 video is on YouTube (unlisted): <https://youtu.be/n7nHc222Rq8>.
+> Rules check (2026-12-20): the Official Rules require 3 minutes or less, public **or unlisted** on
+> YouTube/Vimeo, showing the project working, English **or ASL**, no third-party copyrighted material.
+> There is **no human-voice requirement** and no rule that the video must contain a live API call,
+> so the recorded video uses **English narration (synthetic voice, Sulafat) + burned-in English captions**,
+> and combines demo-mode footage (labelled simulated) with a real Sign-Speak API run (voice note →
+> signing avatar, usage, feedback) recorded through Playwright (`video/record_demo.py` → `video/render.py`).
+> The shot list below is kept as the outline the recorded video follows; the recorded sections are:
+> title 0:00 · demo overview 0:12 · sign note (demo) 0:44 · live + usage 1:18 · live voice note →
+> signing avatar 1:35 · feedback + cost 1:58 · accessibility 2:12 · closing 2:28.
+
 **Rules this must satisfy** (Official Rules §4): 3 minutes or less · public **or unlisted**
 on YouTube or Vimeo · shows the project working · no third-party copyrighted material or
 music without permission · English or ASL · the video must make the problem clear.

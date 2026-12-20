@@ -5,11 +5,12 @@
 > Grandma Rose speaks. Mina signs. Everyone gets the note in their own language.
 
 - **Live demo (no sign-up, demo mode by default):** <https://trustdoggy.github.io/Ai-ti/iris-5/>
+- **Demo video (2:35, English narration + captions, unlisted on YouTube):** <https://youtu.be/n7nHc222Rq8>
 - **Source:** <https://github.com/trustdoggy/Ai-ti/tree/gh-pages/iris-5>
 - **Submission draft (Korean, with the English copy to paste):** [`제출초안.md`](제출초안.md)
 - **Rule & API verification notes (Korean):** [`docs/검증노트.md`](docs/검증노트.md)
-- **Integration reference:** [`docs/API_INTEGRATION.md`](docs/API_INTEGRATION.md) · **Demo video script:** [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) · **Accessibility:** [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md)
-- **Screenshots:** [`screenshots/`](screenshots/)
+- **Architecture:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · **Integration reference:** [`docs/API_INTEGRATION.md`](docs/API_INTEGRATION.md) · **Demo video script:** [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) · **Accessibility:** [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md)
+- **Screenshots (18):** [`screenshots/`](screenshots/) — 01–11 demo mode, dialogs, trace, mobile, live-stub; 12–18 **real Sign-Speak API run (2026-12-20)**: usage, signing-avatar video, real request ids, feedback, session activity
 
 ![Handnote thread on desktop](screenshots/01-desktop-thread.png)
 
@@ -96,6 +97,25 @@ Full request/response reference: [`docs/API_INTEGRATION.md`](docs/API_INTEGRATIO
 
 ---
 
+## Demo video (2:35)
+
+<https://youtu.be/n7nHc222Rq8> — *Handnote — family voice notes in ASL and voice | IRIS 5 Hackathon* (YouTube, unlisted).
+
+| Part | Time | What is on screen | What is real |
+| --- | --- | --- | --- |
+| Title | 0:00 | Handnote, the problem (NIDCD: 9 in 10 deaf children have hearing parents) | — |
+| Demo mode overview | 0:12 | The four-note family thread, voice-note playback, sign-note transcript, composer, Under the hood | Sample notes; steps labelled **simulated** |
+| Sign note flow (demo) | 0:44 | Pick a sample clip → send → upload, check, IRIS 5, transcript, voice note steps → new note → *How this was made* → Under the hood | Demo mode, clearly labelled simulated |
+| Live mode + usage | 1:18 | `server.mjs` with the key in its environment → *Connect Sign-Speak* dialog → *Check usage* | Real `GET /v1/usage` |
+| Live voice note → signing avatar | 1:35 | Type Grandma's reply → *Send as voice note* → real signing-avatar MP4 plays with captions → *How this was made* request trace | Real `POST /v1/sign/generations` (slg.3.md, v2-subject-2) + `GET /v1/sign/generations/{id}`, real request ids |
+| Feedback + cost | 1:58 | *Help IRIS 5: rate or correct a line* → send → Under the hood session activity | Real `POST /v1/feedback` (201) |
+| Accessibility | 2:12 | Text size 100 → 150 %, focus ring, *How Handnote works* | — |
+| Closing | 2:28 | Handnote, the live link | — |
+
+The video has **English narration (synthetic voice) and burned-in English captions**; no third-party music, footage or images. Rendered files (1080p master 2:35 1920×1080 25 fps H.264/AAC; 12.5 MB upload copy; 6.9 MB 720p share copy) are kept in the submission bundle, not in this repository. Recording and assembly scripts plus section captions: `video/record_demo.py` (Playwright screen capture of the real page), `video/render.py` (narration + SRT + assembly), `video/s1.html` / `s8.html` (title cards), `video/sections/*.srt`.
+
+---
+
 ## Run it locally
 
 Requirements: **Node 18+** (no `npm install` — there are no dependencies) and any modern browser.
@@ -131,6 +151,7 @@ All checks are reproducible from this folder.
 | End-to-end, Demo mode (Playwright + Chromium, 50 checks) | `python3 tools/e2e.py` | **50 / 50 pass** → [`qa_report.json`](qa_report.json) |
 | End-to-end, LIVE mode against a spec-shaped mock of api.sign-speak.com (35 checks) | `python3 tools/e2e_live_stub.py` | **35 / 35 pass** → [`qa_report_live.json`](qa_report_live.json) |
 | Accessibility audit (Playwright DOM audit, 64 checks) | `python3 tools/a11y_audit.py` | **64 / 64 pass** → [`a11y_report.json`](a11y_report.json) |
+| **Live run against the real Sign-Speak API (2026-12-20)** | `python3 tools/live_check.py` (key from the environment, never printed) | `GET /v1/models` 200 · `GET /v1/usage` 200 · `POST /v1/sign/generations` 202 → completed in ~6 s → playable 720p signing-avatar MP4 · `POST /v1/feedback` 201 → screenshots 12–18 and the demo video |
 
 What each suite covers:
 
@@ -197,9 +218,10 @@ iris-5/
     icons.js                  inline SVG icons and demo illustrations
   server.mjs                  zero-dependency static server + /api/sign-speak proxy (Node 18+)
   test/                       node:test unit tests (cost, captions, store, demo, api, server)
-  tools/                      e2e.py · e2e_live_stub.py · a11y_audit.py (Playwright, Python)
-  docs/                       verification notes, API integration, demo script, accessibility, OpenAPI spec
-  screenshots/                01–11: desktop, dialogs, trace, mobile, live-stub thread
+  tools/                      e2e.py · e2e_live_stub.py · a11y_audit.py · live_check.py (Playwright, Python)
+  docs/                       architecture, API integration, verification notes, demo script, accessibility, OpenAPI spec
+  screenshots/                01–11: desktop, dialogs, trace, mobile, live-stub thread · 12–18: real API run (2026-12-20)
+  video/                      record_demo.py · render.py · s1.html · s8.html · sections/*.srt (video source scripts)
   qa_report.json · qa_report_live.json · a11y_report.json
   package.json · .env.example · .gitignore · LICENSE (MIT)
 ```
@@ -214,7 +236,7 @@ iris-5/
 | **Technical implementation (25%)** | IRIS 5 (`iris.5.glance`) at the core; the whole chain is wired: `POST /files`, `GET /files/{id}`, `POST /sign/translations`, `GET /sign/translations/{id}`, `POST /audio/speech`, `POST /audio/transcriptions`, `GET /audio/transcriptions/{id}`, `POST /sign/generations`, `GET /sign/generations/{id}`, `POST /feedback`, `GET /usage`, `GET /models` (plus `…/cancel` helpers in the client); idempotency keys, polling with backoff, error-code handling, retry-after, short-lived URL refresh; 64 unit + 85 e2e + 64 a11y checks. |
 | **Innovation and creativity (20%)** | A family *thread* where each message exists in two languages at once (sign video ↔ text + voice), asynchronous for real families; per-note request traces; recognizer feedback loop (`POST /feedback`); demo mode that replays the whole pipeline honestly without a key. |
 | **Accessibility and user experience (15%)** | WCAG-AA contrast, captions on all video, keyboard, live-region progress, text size, reduced motion, native dialogs, mobile layout, plain-language copy. See `docs/ACCESSIBILITY.md`. |
-| **Demonstration and presentation (10%)** | A 2:30 demo script (`docs/DEMO_SCRIPT.md`), demo mode anyone can try in 10 seconds, honest labels for simulated vs live data, screenshots 01–11. |
+| **Demonstration and presentation (10%)** | The 2:35 demo video (<https://youtu.be/n7nHc222Rq8>): demo-mode overview, sign-note flow, a live voice-note → signing-avatar API call with real request ids, feedback, accessibility; script `docs/DEMO_SCRIPT.md`, demo mode anyone can try in 10 seconds, honest labels for simulated vs live data, screenshots 01–18. |
 
 ---
 

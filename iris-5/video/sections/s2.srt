@@ -1,0 +1,39 @@
+1
+00:00:00,400 --> 00:00:04,626
+This is Handnote, a family messenger built around sign language.
+
+2
+00:00:04,656 --> 00:00:06,421
+Mina is Deaf and signs ASL.
+
+3
+00:00:06,451 --> 00:00:09,281
+Grandma Rose is hearing and uses her voice.
+
+4
+00:00:09,311 --> 00:00:13,803
+Mina signs a note, and Sign-Speak IRIS 5 turns it into English text,
+
+5
+00:00:13,833 --> 00:00:16,795
+timed captions, and a voice note for Grandma.
+
+6
+00:00:16,825 --> 00:00:20,253
+Grandma answers the way she always does, by talking,
+
+7
+00:00:20,283 --> 00:00:23,046
+and gets back a video of a signing avatar.
+
+8
+00:00:23,076 --> 00:00:25,041
+Nobody has to switch language.
+
+9
+00:00:25,071 --> 00:00:28,898
+With no key, the app runs in demo mode: four sample notes,
+
+10
+00:00:28,928 --> 00:00:31,890
+and every simulated step is clearly labelled.

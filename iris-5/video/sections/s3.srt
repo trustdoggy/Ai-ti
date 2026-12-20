@@ -1,0 +1,39 @@
+1
+00:00:00,400 --> 00:00:01,883
+Let's add a sign note.
+
+2
+00:00:01,913 --> 00:00:04,153
+I pick a sample clip and send it.
+
+3
+00:00:04,183 --> 00:00:08,348
+Handnote shows every stage: upload the clip, check the media,
+
+4
+00:00:08,378 --> 00:00:11,993
+IRIS 5 reads the signs, write the English transcript,
+
+5
+00:00:12,023 --> 00:00:13,644
+and make the voice note.
+
+6
+00:00:13,674 --> 00:00:17,770
+In demo mode these steps are simulated, and the app says so.
+
+7
+00:00:17,800 --> 00:00:21,966
+Live, Handnote posts the clip to Sign-Speak's files endpoint,
+
+8
+00:00:21,996 --> 00:00:26,505
+asks IRIS 5, the glance model, to translate it, and receives text,
+
+9
+00:00:26,535 --> 00:00:29,256
+timed segments, and an SRT caption file.
+
+10
+00:00:29,286 --> 00:00:32,970
+One more call turns the text into a spoken voice note.

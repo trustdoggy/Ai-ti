@@ -1,0 +1,19 @@
+1
+00:00:00,400 --> 00:00:04,584
+Handnote is built for Deaf users: captions on every video,
+
+2
+00:00:04,614 --> 00:00:06,618
+keyboard first, AA contrast,
+
+3
+00:00:06,648 --> 00:00:09,959
+and text size up to one hundred fifty percent.
+
+4
+00:00:09,989 --> 00:00:12,502
+Demo clips never leave the browser,
+
+5
+00:00:12,532 --> 00:00:15,190
+and live clips go only to Sign-Speak.

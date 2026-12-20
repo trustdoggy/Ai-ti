@@ -1,0 +1,15 @@
+1
+00:00:00,400 --> 00:00:02,647
+Every line can be rated or corrected.
+
+2
+00:00:02,677 --> 00:00:06,647
+That feedback goes back to Sign-Speak, to help IRIS 5 get better.
+
+3
+00:00:06,677 --> 00:00:09,047
+At list rates a note costs a few cents,
+
+4
+00:00:09,077 --> 00:00:13,170
+and the hackathon's hundred-dollar credit covers thousands of them.

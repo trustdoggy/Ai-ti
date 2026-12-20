@@ -1,0 +1,27 @@
+1
+00:00:00,400 --> 00:00:03,503
+Now I'll send Grandma's reply as a voice note.
+
+2
+00:00:03,533 --> 00:00:06,023
+Speech-to-text writes her words down,
+
+3
+00:00:06,053 --> 00:00:11,472
+and Sign-Speak's signing avatar model renders a video of an avatar signing them,
+
+4
+00:00:11,502 --> 00:00:14,264
+with captions from the returned segments.
+
+5
+00:00:14,294 --> 00:00:17,534
+This is a real API call: open How this was made,
+
+6
+00:00:17,564 --> 00:00:19,373
+and every request is there.
+
+7
+00:00:19,403 --> 00:00:22,710
+Method, endpoint, status, request id, and timing.

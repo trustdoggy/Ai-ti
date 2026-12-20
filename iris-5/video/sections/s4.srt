@@ -1,0 +1,19 @@
+1
+00:00:00,400 --> 00:00:01,628
+Now let's go live.
+
+2
+00:00:01,658 --> 00:00:05,261
+Handnote ships with a small, zero-dependency server.
+
+3
+00:00:05,291 --> 00:00:10,082
+The secret API key stays on the server and never reaches the browser.
+
+4
+00:00:10,112 --> 00:00:13,297
+The badge reads, Live, Sign-Speak, server key.
+
+5
+00:00:13,327 --> 00:00:17,000
+And usage comes straight from the Sign-Speak account.
