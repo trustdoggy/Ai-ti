@@ -1,0 +1,6 @@
+# EchoDesk has NO required third-party dependencies: the default path (LocalMeko, agents,
+# evaluation, live UI server, tests) uses the Python 3.10+ standard library only.
+#
+# Optional extras:
+#   psycopg[binary]>=3.1   # only if you set MEKO_PG_DSN to use the Meko datapack Postgres endpoint
+#                           # (equivalent: pip install 'echodesk[postgres]')

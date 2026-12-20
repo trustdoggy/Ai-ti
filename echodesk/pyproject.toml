@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "echodesk"
+version = "0.1.0"
+description = "EchoDesk — support agents that never solve the same issue twice, built on Yugabyte Meko (ContextCon 2027, theme 02)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Myeongho Lee (Kyle)" }]
+dependencies = []
+
+[project.optional-dependencies]
+# Nothing is required. These are optional extras for the optional paths.
+# cloud-tests: none (the MCP client uses the standard library only)
+# postgres: connect to the Meko datapack Postgres (YSQL) endpoint
+postgres = ["psycopg[binary]>=3.1"]
+
+[project.scripts]
+echodesk = "echo_desk.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["echo_desk*"]

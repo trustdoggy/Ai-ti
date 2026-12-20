@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Local state (SQLite demo databases, temp files)
+*.sqlite3
+.echodesk/
+data/
+tmp/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Leave the generated results and docs/data.json tracked (they are the evidence for the submission).

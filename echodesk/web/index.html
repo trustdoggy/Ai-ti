@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EchoDesk · live UI</title>
+<style>
+  :root{--bg:#0b1020;--card:#151d3b;--card2:#1b2447;--line:#28325c;--text:#e8ecff;--muted:#9aa6d1;--accent:#6ea8ff;--accent2:#8b7dff;--green:#3ddc97;--amber:#ffcc66;--red:#ff7a90}
+  *{box-sizing:border-box} body{margin:0;background:radial-gradient(1100px 520px at 15% -10%,#1b2a66 0%,transparent 60%),var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Pretendard,Roboto,Arial,"Malgun Gothic",sans-serif}
+  .wrap{max-width:1240px;margin:0 auto;padding:18px 18px 60px}
+  h1{font-size:24px;margin:8px 0 4px} h2{font-size:16px;margin:0 0 8px} h3{font-size:14px;margin:0 0 8px}
+  .muted{color:var(--muted)} .small{font-size:12px} .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .btn{background:linear-gradient(135deg,#3d6fe0,#6a55d8);color:#fff;border:0;border-radius:9px;padding:7px 12px;font-weight:600;font-size:12.5px;cursor:pointer}
+  .btn.ghost{background:var(--card2);border:1px solid var(--line);color:#dbe3ff}.btn.green{background:linear-gradient(135deg,#1c9b6a,#26b57e)}.btn.red{background:linear-gradient(135deg,#a83a55,#c04a66)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:#cdd6ff}
+  .pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;border:1px solid var(--line);background:#0f1631;color:#c9d3ff}
+  .pill.green{border-color:#1f6b4e;background:#0f2a21;color:var(--green)}.pill.amber{border-color:#6b5520;background:#2a2310;color:var(--amber)}.pill.red{border-color:#6b2634;background:#2a1219;color:var(--red)}.pill.blue{border-color:#27457a;background:#101d38;color:var(--accent)}.pill.violet{border-color:#4a3b8a;background:#1a1636;color:#b6a2ff}
+  .grid{display:grid;gap:12px;grid-template-columns:1.05fr .95fr} @media(max-width:980px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--card),#121a38);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  table{width:100%;border-collapse:collapse;font-size:12px} th,td{text-align:left;padding:5px 6px;border-bottom:1px solid #1f2a55} th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#0f1631}
+  .scroll{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+  tr.sel{background:#1b2650} tbody tr{cursor:pointer} tbody tr:hover{background:#1a2447}
+  .review{border:1px solid #6b5520;background:#1c1a10;border-radius:10px;padding:10px 12px;margin-bottom:10px}
+  .review ol{margin:4px 0 0 18px;padding:0;font-size:12px}
+  .event{border-left:3px solid var(--accent);background:#101733;border-radius:0 9px 9px 0;padding:8px 11px;margin:8px 0}
+  .event.resolver{border-left-color:var(--accent2)} .event.escalation{border-left-color:var(--amber)} .event.knowledge{border-left-color:var(--green)}
+  .event .head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:var(--muted)} .event .agent{font-weight:700;color:#dfe6ff}
+  .evgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px} @media(max-width:980px){.evgrid{grid-template-columns:1fr}}
+  .bucket{background:#0c132c;border:1px solid #1f2a55;border-radius:8px;padding:7px 8px} .bucket h4{margin:0 0 4px;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .hit{border-top:1px dashed #22305e;padding:5px 0;font-size:11.5px}.hit:first-of-type{border-top:0}.hit .hs{font-weight:700}.hit .ht{white-space:pre-wrap;max-height:70px;overflow:auto;color:#c4cdf3}
+  .resolution{background:#0d1a16;border:1px solid #1f6b4e;border-radius:8px;padding:9px 11px;margin-top:8px;white-space:pre-wrap;font-size:11.5px}
+  .learn-card{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--card2);margin-bottom:8px;font-size:12px}
+  .toast{position:fixed;right:16px;bottom:16px;background:#1b2447;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:12.5px;display:none;max-width:420px}
+  .kpi .n{font-size:20px;font-weight:700} .kpi .l{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between">
+    <div>
+      <h1>◎ EchoDesk <span class="muted" style="font-size:13px;font-weight:400">· live UI · Never solve the same issue twice</span></h1>
+      <div class="row" id="metaChips"></div>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="btn-reset">↺ Reset workspace</button>
+      <button class="btn" id="btn-demo1">▶ Handle T-1001 (first-time)</button>
+      <button class="btn green" id="btn-demo2">▶ Approve last review</button>
+      <button class="btn" id="btn-demo3">▶ Handle T-1013 (repeat)</button>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:12px">
+    <div>
+      <div class="card">
+        <h2>Ticket queue <span class="small muted" id="queueInfo"></span></h2>
+        <div class="scroll"><table>
+          <thead><tr><th>id</th><th>family</th><th>channel</th><th>subject</th><th>status</th><th></th></tr></thead>
+          <tbody id="ticketsBody"></tbody>
+        </table></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h2>Shared learnings <span class="pill green" id="learnCount"></span></h2>
+        <div id="learnings"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card" id="reviewCard" style="margin-bottom:12px">
+        <h2>L2 human review queue <span class="pill amber" id="reviewCount"></span></h2>
+        <div id="reviews"></div>
+      </div>
+      <div class="card">
+        <h2>Decision trace <span class="small muted" id="traceTitle">select a ticket</span></h2>
+        <div id="trace"></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h2>Stats &amp; self-learning</h2>
+        <div id="stats"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s, el=document)=>el.querySelector(s); const $$ = (s, el=document)=>Array.from(el.querySelectorAll(s));
+const esc = (s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S = null, selected = null, busy = false;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none', 3500); }
+async function api(path, method='GET', body){
+  const r = await fetch(path, {method, headers: body?{'Content-Type':'application/json'}:{}, body: body?JSON.stringify(body):undefined});
+  const d = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error || ('HTTP '+r.status));
+  return d;
+}
+function agentClass(a){ return a.includes('triage')?'':a.includes('resolver')?'resolver':a.includes('escalation')?'escalation':'knowledge'; }
+
+function renderMeta(){
+  const m = S.meta, sm = S.summary;
+  $('#metaChips').innerHTML = `<span class="chip">datapack <b class="mono">${esc(m.datapack)}</b></span>
+    <span class="chip">meko mode <b>${esc(m.meko_mode)}</b></span><span class="chip">reasoner <b>${esc(m.reasoner)}</b></span>
+    <span class="chip">reuse threshold <b>${m.reuse_threshold}</b></span><span class="chip">dp <b class="mono">${esc(m.datapack_id)}</b></span>`;
+  $('#queueInfo').textContent = `· ${sm.tickets} tickets · ${sm.resolved} resolved · ${sm.pending_review} awaiting review · ${sm.open} open`;
+  $('#learnCount').textContent = sm.learnings;
+  $('.kpi') && null;
+  const sl = S.selflearning || {};
+  $('#stats').innerHTML = `<div class="row" style="gap:14px;margin-bottom:8px">
+      <div class="kpi"><div class="n">${sm.resolved}/${sm.tickets}</div><div class="l">resolved</div></div>
+      <div class="kpi"><div class="n">${sm.learnings}</div><div class="l">shared learnings</div></div>
+      <div class="kpi"><div class="n">${sm.reviews_approved}</div><div class="l">L2 approvals</div></div>
+      <div class="kpi"><div class="n">${(sl.bands||{}).low ?? 0} / ${(sl.bands||{}).high ?? 0}</div><div class="l">low / high-match searches</div></div>
+    </div>
+    <div class="small muted">selflearning_status: ${sl.searches ?? 0} searches · bands ${JSON.stringify(sl.bands||{})} · todos ${(sl.todos||[]).map(t=>esc(t.todo_id)+' ('+t.count+')').join(', ')||'none'}</div>
+    ${S.eval ? `<div class="small muted" style="margin-top:6px">48-ticket eval: tokens ${S.eval.comparison.total_token_reduction_pct}% lower · escalations ${S.eval.comparison.escalation_reduction_pct}% lower · reuse ${S.eval.meko.overall.reused}/${S.eval.meko.by_stage.repeat.tickets} repeats</div>` : `<div class="small muted" style="margin-top:6px">Run <code>python -m echo_desk.cli eval</code> for the 48-ticket comparison.</div>`}`;
+}
+
+function renderTickets(){
+  const tb = $('#ticketsBody'); tb.innerHTML = '';
+  for(const t of S.tickets){
+    const tr = document.createElement('tr');
+    if(t.id === selected) tr.className = 'sel';
+    const pill = t.status === 'resolved' ? '<span class="pill green">resolved</span>' : t.status === 'pending_review' ? '<span class="pill amber">pending review</span>' : '<span class="pill">open</span>';
+    tr.innerHTML = `<td class="mono">${esc(t.id)}</td><td class="small">${esc(t.family_id)}</td><td class="small">${esc(t.channel)}</td><td>${esc(t.subject)}</td><td>${pill}</td>
+      <td>${t.status === 'open' ? `<button class="btn" data-handle="${esc(t.id)}">Handle</button>` : ''}</td>`;
+    tr.addEventListener('click', (e)=>{ if(e.target.tagName === 'BUTTON') return; selected = t.id; render(); });
+    tb.appendChild(tr);
+  }
+  $$('[data-handle]').forEach(b=>b.addEventListener('click', async (e)=>{ e.stopPropagation(); await handleTicket(b.dataset.handle); }));
+}
+
+function renderReviews(){
+  const pending = S.reviews.filter(r=>r.status==='pending');
+  $('#reviewCount').textContent = pending.length + ' pending';
+  if(!pending.length){ $('#reviews').innerHTML = '<div class="small muted">No pending reviews. Run T-1001 to create one.</div>'; return; }
+  $('#reviews').innerHTML = pending.map(r=>{
+    const ref = r.l2_reference || {};
+    return `<div class="review"><div class="row" style="justify-content:space-between"><b>${esc(r.ticket_id)} · ${esc(r.subject)}</b><span class="mono small">${esc(r.review_id)}</span></div>
+      <div class="small muted" style="margin-top:4px">Draft from resolver (pending L2 verification):</div>
+      <div class="small" style="white-space:pre-wrap;margin:4px 0">${esc(r.draft_resolution)}</div>
+      <div class="small muted">L2 verified fix to confirm:</div>
+      <ol>${(ref.steps||r.draft_steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+      <div class="row" style="margin-top:8px">
+        <button class="btn green" data-approve="${esc(r.review_id)}">✓ Approve &amp; promote learning</button>
+        <button class="btn red" data-reject="${esc(r.review_id)}">✕ Reject</button>
+      </div></div>`;
+  }).join('');
+  $$('[data-approve]').forEach(b=>b.addEventListener('click', ()=>decide(b.dataset.approve, 'approve')));
+  $$('[data-reject]').forEach(b=>b.addEventListener('click', ()=>decide(b.dataset.reject, 'reject')));
+}
+function renderLearnings(){
+  const items = S.learnings || [];
+  $('#learnings').innerHTML = items.length ? items.map(l=>`<div class="learn-card"><div class="small muted mono">${esc(l.memory_id)} · ${esc(l.ticket_id)} · ${esc(l.approved_by)}</div><b>${esc(l.title)}</b>
+    <div style="white-space:pre-wrap;max-height:120px;overflow:auto;margin:4px 0;color:#cfd6fb">${esc(l.text)}</div>
+    <div class="row" style="gap:4px">${(l.aliases||[]).slice(0,8).map(a=>`<span class="pill">${esc(a)}</span>`).join('')}</div></div>`).join('') : '<div class="small muted">No shared learnings yet. Approve a review to promote one.</div>';
+}
+
+function hitBucket(label, hits){
+  hits = (hits||[]).slice(0,3);
+  return `<div class="bucket"><h4>${label} ${hits.length?'· top '+hits[0].score.toFixed(2):'· no hits'}</h4>` +
+    (hits.length ? hits.map(h=>`<div class="hit"><div class="hs">${h.score.toFixed(2)} ${h.metadata&&h.metadata.kind?`<span class="pill green">${esc(h.metadata.kind)}</span>`:''} <span class="mono muted small">${esc(h.id||'')}</span></div><div class="ht">${esc(h.text||'')}</div></div>`).join('') : '<div class="small muted">—</div>') + '</div>';
+}
+function eventHtml(ev){
+  let h = `<div class="event ${agentClass(ev.agent)}"><div class="head"><span class="agent">${esc(ev.agent)}</span><span class="pill">${esc(ev.action)}</span><span>tokens ${ev.input_tokens||0} + ${ev.output_tokens||0}</span><span>${Number(ev.latency_ms||0).toFixed(1)} ms</span></div>
+    <div style="margin-top:4px">${esc(ev.summary)}</div>`;
+  const tools = (ev.tool_calls||[]).map(t=>`<span class="pill violet mono">${esc(t.tool)}</span>`).join(' ');
+  if(tools) h += `<div style="margin-top:5px">${tools}</div>`;
+  const d = ev.details || {};
+  if(d.context_search){ const cs = d.context_search;
+    h += `<div class="evgrid">${hitBucket('memory · learnings', cs.memory)}${hitBucket('knowledge base', cs.knowledge_base)}${hitBucket('conversations', cs.conversation)}</div>`;
+    if(d.threshold) h += `<div class="small muted" style="margin-top:5px">Decision <b>${esc(d.decision)}</b> · threshold ${d.threshold} · shared-memory match ${Number(cs.memory_score||0).toFixed(2)} · overall ${Number(cs.score||0).toFixed(2)} (${esc(cs.band||'')})</div>`;
+  }
+  if(ev.action === 'resolve_reuse') h += `<div class="resolution"><b>Resolution (reused ${esc(d.learning_id||'')})</b>\n${esc(d.resolution||'')}</div>`;
+  if(ev.action === 'save_learning') h += `<div class="resolution"><b>Learning saved &amp; promoted (${esc(d.memory_id||'')})</b>\n${esc(d.learning_text||'')}</div>`;
+  if(ev.action === 'verify_gap' && d.verify) h += `<div class="small muted" style="margin-top:5px">selflearning_verify → <b>${esc(d.verify.outcome)}</b>: ${esc(d.verify.before)} → ${esc(d.verify.after)}</div>`;
+  h += '</div>';
+  return h;
+}
+function renderTrace(){
+  const t = S.tickets.find(x=>x.id===selected);
+  if(!t){ $('#traceTitle').textContent = 'select a ticket'; $('#trace').innerHTML = '<div class="small muted">Click a ticket row to inspect its Meko decision trace, retrieved context, tokens and resolution.</div>'; return; }
+  $('#traceTitle').textContent = `${t.id} · ${t.subject}`;
+  let h = `<div class="small" style="white-space:pre-wrap;margin-bottom:6px;color:#cfd6fb">${esc(t.body)}</div>`;
+  if(t.status==='open') h += `<div class="small muted">Not handled yet — click “Handle” in the queue.</div>`;
+  if(t.status==='pending_review') h += `<div class="small muted">Awaiting L2 review — approve or reject it in the review queue.</div>`;
+  if(t.status==='resolved' && t.resolution) h += `<div class="resolution"><b>Final resolution</b>\n${esc(t.resolution)}</div>`;
+  const evts = (S.traces||{})[t.id] || [];
+  h += evts.map(eventHtml).join('');
+  $('#trace').innerHTML = h;
+}
+
+function render(){ if(!S) return; renderMeta(); renderTickets(); renderReviews(); renderLearnings(); renderTrace(); }
+
+async function load(){ try{ S = await api('/api/state'); render(); }catch(e){ toast('Load failed: '+e.message); } }
+async function handleTicket(id){
+  if(busy) return; busy = true;
+  try{ const res = await api(`/api/tickets/${id}/handle`, 'POST', {}); selected = id;
+    if(res.skipped) toast(res.reason + (res.review_id ? ` (${res.review_id})` : ''));
+    await load();
+    if(res.outcome) toast(`${id}: ${res.outcome.reused ? 'reused shared learning' : res.outcome.resolved ? 'resolved (new learning promoted)' : 'escalated to L2 review'} · ${res.outcome.total_tokens} tokens`);
+  }catch(e){ toast('Handle failed: '+e.message); } finally{ busy = false; }
+}
+async function decide(reviewId, decision){
+  if(busy) return; busy = true;
+  try{
+    const r = (S.reviews||[]).find(x=>x.review_id===reviewId) || {};
+    const steps = (r.l2_reference||{}).steps || r.draft_steps || [];
+    const res = await api(`/api/reviews/${reviewId}/decide`, 'POST', {decision, decided_by:'Support lead (web UI)', steps, note: decision==='approve' ? 'Approved in the live UI' : 'Rejected in the live UI'});
+    selected = r.ticket_id || selected;
+    await load();
+    toast(decision==='approve' ? `Approved: learning promoted for ${r.ticket_id}. Now run T-1013 to see reuse.` : `Rejected ${r.ticket_id}: nothing saved to shared memory.`);
+  }catch(e){ toast('Decide failed: '+e.message); } finally{ busy = false; }
+}
+async function reset(){ try{ S = await api('/api/reset', 'POST', {}); selected=null; render(); toast('Workspace reset: KB seeded, 48 tickets queued.'); }catch(e){ toast('Reset failed: '+e.message); } }
+
+$('#btn-reset').onclick = reset;
+$('#btn-demo1').onclick = ()=>handleTicket('T-1001');
+$('#btn-demo2').onclick = ()=>{ const p = S.reviews.filter(r=>r.status==='pending'); if(!p.length){ toast('No pending review — run T-1001 first.'); return; } decide(p[p.length-1].review_id, 'approve'); };
+$('#btn-demo3').onclick = ()=>handleTicket('T-1013');
+load();
+</script>
+</body>
+</html>

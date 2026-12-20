@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EchoDesk — Never solve the same issue twice (ContextCon 2027)</title>
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#111834; --card:#151d3b; --card2:#1b2447; --line:#28325c;
+    --text:#e8ecff; --muted:#9aa6d1; --accent:#6ea8ff; --accent2:#8b7dff; --green:#3ddc97; --amber:#ffcc66; --red:#ff7a90;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 600px at 20% -10%, #1b2a66 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #3a1f6b 0%, transparent 55%), var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Pretendard,Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;}
+  a{color:var(--accent)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+  header.hero{padding:44px 0 26px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:.2px}
+  .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:18px}
+  h1{font-size:40px;line-height:1.1;margin:22px 0 10px;letter-spacing:-.5px}
+  h1 span{background:linear-gradient(90deg,#8fc1ff,#b6a2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:17px;max-width:820px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:#cdd6ff}
+  .badge b{color:#fff}
+  nav.toc{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;font-size:13.5px}
+  nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:#fff}
+  section{margin-top:40px}
+  h2{font-size:24px;margin:0 0 6px;letter-spacing:-.2px}
+  h3{font-size:16px;margin:0 0 8px}
+  .lead{color:var(--muted);margin:0 0 18px;max-width:860px}
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:860px){.g3,.g2,.g4{grid-template-columns:1fr}h1{font-size:30px}}
+  .card{background:linear-gradient(180deg,var(--card),#121a38);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .card h3{display:flex;align-items:center;gap:8px}
+  .muted{color:var(--muted)} .small{font-size:12.5px} .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .num{font-size:26px;font-weight:700;letter-spacing:-.5px}
+  .kpi .num{background:linear-gradient(90deg,#9fc7ff,#c3b2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .kpi .label{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;border:1px solid var(--line);background:var(--bg2);color:#c9d3ff;vertical-align:middle}
+  .pill.green{border-color:#1f6b4e;background:#0f2a21;color:var(--green)}
+  .pill.amber{border-color:#6b5520;background:#2a2310;color:var(--amber)}
+  .pill.red{border-color:#6b2634;background:#2a1219;color:var(--red)}
+  .pill.blue{border-color:#27457a;background:#101d38;color:var(--accent)}
+  .pill.violet{border-color:#4a3b8a;background:#1a1636;color:#b6a2ff}
+  button{cursor:pointer;font:inherit}
+  .btn{background:linear-gradient(135deg,#3d6fe0,#6a55d8);color:#fff;border:0;border-radius:10px;padding:9px 15px;font-weight:600;font-size:13.5px}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:var(--card2);border:1px solid var(--line);color:#dbe3ff}
+  .btn.green{background:linear-gradient(135deg,#1c9b6a,#26b57e)}
+  .btn.red{background:linear-gradient(135deg,#a83a55,#c04a66)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .demo-status{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+  .stepdot{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--bg2)}
+  .stepdot.done{color:var(--green);border-color:#1f6b4e}
+  .stepdot.active{color:#fff;border-color:#4a67b8;background:#172554}
+  .ticket{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card2)}
+  .ticket .subj{font-weight:700;font-size:15.5px}
+  .ticket .meta{color:var(--muted);font-size:12px;margin:2px 0 8px}
+  .ticket .body{white-space:pre-wrap;color:#d7dcfb}
+  .event{border-left:3px solid var(--accent);background:#101733;border-radius:0 10px 10px 0;padding:10px 13px;margin:10px 0}
+  .event.escalation{border-left-color:var(--amber)} .event.knowledge{border-left-color:var(--green)} .event.resolver{border-left-color:var(--accent2)}
+  .event .head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+  .event .agent{font-weight:700;color:#dfe6ff}
+  .event .sum{margin-top:5px}
+  .evgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+  @media(max-width:860px){.evgrid{grid-template-columns:1fr}}
+  .bucket{background:#0c132c;border:1px solid #1f2a55;border-radius:10px;padding:9px 10px}
+  .bucket h4{margin:0 0 6px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .hit{border-top:1px dashed #22305e;padding:7px 0}
+  .hit:first-of-type{border-top:0}
+  .hit .hs{font-weight:700;color:#fff;font-size:12px}
+  .hit .ht{font-size:12px;color:#c4cdf3;white-space:pre-wrap;max-height:110px;overflow:auto}
+  .bar{height:6px;border-radius:999px;background:#1b2550;overflow:hidden;margin:4px 0}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .review{border:1px solid #6b5520;background:#1c1a10;border-radius:12px;padding:14px 16px;margin-top:12px}
+  .review ol{margin:6px 0 0 18px;padding:0}
+  .resolution{background:#0d1a16;border:1px solid #1f6b4e;border-radius:10px;padding:12px 14px;margin-top:10px;white-space:pre-wrap}
+  .learn-card{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--card2)}
+  .learn-card .id{font-size:11.5px;color:var(--muted)}
+  .aliases{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #1f2a55}
+  th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#0f1631}
+  .scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+  .chart{margin:8px 0}
+  .chart .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+  .chart .pair{display:grid;gap:4px;margin-top:4px}
+  .chart .b{height:16px;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;color:#fff;min-width:56px;white-space:nowrap}
+  .chart .b.meko{background:linear-gradient(90deg,#2c63d6,#7a5de0)}
+  .chart .b.base{background:#39406b}
+  .kv{display:flex;justify-content:space-between;border-bottom:1px dashed #22305e;padding:5px 0;font-size:13px}
+  .arch{display:grid;grid-template-columns:1.15fr .8fr 1.25fr;gap:12px;align-items:stretch}
+  @media(max-width:900px){.arch{grid-template-columns:1fr}}
+  .archbox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .archbox .item{background:#0f1631;border:1px solid #22305e;border-radius:9px;padding:8px 10px;margin-top:8px;font-size:12.5px}
+  .arrow{align-self:center;text-align:center;color:var(--muted);font-size:12px}
+  footer{margin-top:46px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:18px}
+  code{background:#0d1430;border:1px solid #22305e;border-radius:6px;padding:1px 5px;font-size:12.5px}
+  details summary{cursor:pointer;color:var(--muted);font-size:12.5px}
+  .note{font-size:12.5px;color:var(--muted)}
+  .warn{background:#1c1a10;border:1px solid #6b5520;border-radius:10px;padding:10px 12px;font-size:13px;color:#ffe6b0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero" id="top">
+  <div class="brand"><div class="logo">◎</div> EchoDesk <span class="muted" style="font-weight:400;font-size:13px">· built on Yugabyte Meko</span></div>
+  <h1>Support agents that <span>never solve the same issue twice</span>.</h1>
+  <p class="sub">EchoDesk is a multi-agent support desk on Meko's context engine. Every approved fix becomes a shared <b>learning</b> that any agent recalls before diagnosing — across agents, channels, sessions and languages — with a decision trace for every step.</p>
+  <div class="badges">
+    <span class="badge"><b>ContextCon: Remember Everything</b> · Yugabyte / Meko</span>
+    <span class="badge">Theme 02 · <b>Agentic support — Never Solve It Twice</b></span>
+    <span class="badge">Prize pool <b>$10,000</b></span>
+    <span class="badge">Submissions close <b>2027-01-17 23:59 PT = 2027-01-18 16:59 KST</b></span>
+    <span class="badge">100% online</span>
+  </div>
+  <nav class="toc">
+    <a href="#demo">Live walkthrough</a><a href="#results">Results (48 tickets)</a><a href="#meko">How Meko is used</a>
+    <a href="#architecture">Architecture</a><a href="#learnings">Learnings</a><a href="#tickets">All ticket results</a>
+  </nav>
+</header>
+
+<div id="loaderr" class="warn" style="display:none">Could not load <code>data.json</code>. Serve this folder over HTTP (e.g. GitHub Pages or <code>python -m http.server</code>).</div>
+
+<section id="problem">
+  <h2>One agent's fix becomes every agent's answer</h2>
+  <p class="lead">Support teams solve the same problems again and again. A fix resolved in one conversation dies there; the next agent, in a new session or another language, starts from zero. EchoDesk keeps the fix where every agent can find it.</p>
+  <div class="grid g3">
+    <div class="card"><h3>🧠 Recall before solving</h3><p class="small muted">Triage calls <code>context_search</code> before diagnosing. If an approved learning matches above the reuse threshold, the resolver applies it in one turn and cites the learning ID in its trace.</p></div>
+    <div class="card"><h3>🔁 Learn from people</h3><p class="small muted">A new issue is escalated to an L2 human. Only after a person approves does the escalation agent call <code>memory_add</code> + <code>memory_promote</code>, turning the verified fix into a shared learning every agent can recall.</p></div>
+    <div class="card"><h3>📈 Prove it & close the loop</h3><p class="small muted"><code>selflearning_verify</code> replays the weak search that triggered the investigation and shows the match improving after the learning is promoted. <code>track_token_usage</code> and Meko decision traces record the cost and the why of every turn.</p></div>
+  </div>
+</section>
+
+<section id="demo">
+  <h2>Live walkthrough <span class="pill blue">real output of the offline engine</span></h2>
+  <p class="lead">Ticket <b>T-1001</b> is the first report of an EU 3DS checkout timeout. No learning exists yet, so EchoDesk investigates, escalates to L2 and — after approval — promotes a learning. Then <b>T-1013</b> arrives: a different customer, chat channel, paraphrased. Watch what happens.</p>
+  <div class="row" style="margin-bottom:10px">
+    <button class="btn" id="btn-run1">▶ Run T-1001 (first-time issue)</button>
+    <button class="btn green" id="btn-approve" disabled>✓ Approve as L2 &amp; promote learning</button>
+    <button class="btn" id="btn-run2" disabled>▶ Run T-1013 (paraphrased repeat)</button>
+    <button class="btn ghost" id="btn-reset">↺ Reset</button>
+  </div>
+  <div class="demo-status" id="stepbar"></div>
+  <div id="demoFirst"></div>
+  <div id="demoReview"></div>
+  <div id="demoLearning"></div>
+  <div id="demoRepeat"></div>
+</section>
+
+<section id="results">
+  <h2>Results — 48 tickets, 12 issue families × 4 paraphrased variants</h2>
+  <p class="lead">Same deterministic reasoner, same prompts, same tickets in both arms. <b>Baseline</b>: no shared memory, every ticket handled from scratch with the top-5 knowledge-base articles stuffed into the prompt. <b>EchoDesk + Meko</b>: <code>context_search</code> before solving, reuse approved learnings, escalate only genuinely new issues.</p>
+  <div class="grid g4" id="kpis"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>Tokens per ticket <span class="pill">lower is better</span></h3>
+      <div class="chart" id="chartTokens"></div>
+      <p class="note">Total tokens across 48 tickets: <b id="totMeko"></b> (Meko) vs <b id="totBase"></b> (baseline). Token counts use the same deterministic counter in both arms; a configured LLM endpoint replaces them with provider <code>usage</code>.</p>
+    </div>
+    <div class="card">
+      <h3>Human escalations</h3>
+      <div class="chart" id="chartEsc"></div>
+      <p class="note">Baseline escalates every ticket. Meko escalates only the 12 first-time issues — every repeat is resolved from shared memory with <b>0</b> escalations.</p>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>First-time vs repeat resolution (Meko arm)</h3>
+      <div class="scroll" style="max-height:none"><table id="stageTable"></table></div>
+      <p class="note">Repeats include paraphrases and Korean-language tickets matched to learnings written in English.</p>
+    </div>
+    <div class="card">
+      <h3>Same repeats, Meko vs baseline</h3>
+      <div class="scroll" style="max-height:none"><table id="repeatTable"></table></div>
+      <p class="note">Quality is a rubric over each family's key fix terms (0–1); the human-approved fix is used in both arms, so quality stays equal while work drops.</p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:10px">Engine: <span id="engineName"></span> · source code on GitHub (repository link in the submission) (MIT) · full report in <code>results/report.md</code>. In <b>cloud mode</b> (<code>ECHODESK_MEKO_MODE=cloud</code> + <code>MEKO_API_KEY</code>) the same pipeline calls Meko Cloud's MCP endpoint at <code>https://mcp.mekodata.ai/mcp</code>.</p>
+</section>
+
+<section id="meko">
+  <h2>How EchoDesk uses Meko</h2>
+  <p class="lead">Meko is not a bolt-on: it holds the shared context, the human-approved learnings, the decision traces, the artifacts and the self-learning loop.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Meko tools used by the agents</h3>
+      <table>
+        <tr><th>Meko tool</th><th>Where EchoDesk uses it</th></tr>
+        <tr><td class="mono">context_search</td><td>Triage recalls before solving — memory (shared learnings), knowledge base and past conversations in one call</td></tr>
+        <tr><td class="mono">memory_add</td><td>Escalation agent saves an L2-approved fix privately (<code>kind=learning, status=approved, aliases, steps…</code>)</td></tr>
+        <tr><td class="mono">memory_promote</td><td>Promotes the learning into the shared collective memory so every agent can recall it</td></tr>
+        <tr><td class="mono">memory_search / memory_get_by_id</td><td>Resolver fetches the full approved fix for the matched learning before replying</td></tr>
+        <tr><td class="mono">knowledgebase_upload_document / knowledgebase_search</td><td>Support handbook (10 docs) uploaded to the datapack KB; resolver drafts from KB when no learning matches</td></tr>
+        <tr><td class="mono">conversation_create / conversation_add_message</td><td>Every agent turn saved with <code>reasoning</code> + <code>plan</code> → Meko decision traces ("why did the agent do that?")</td></tr>
+        <tr><td class="mono">track_token_usage</td><td>Per-turn token accounting against each conversation trace</td></tr>
+        <tr><td class="mono">artifact_put</td><td>Weekly resolution report + learnings export stored as versioned artifacts</td></tr>
+        <tr><td class="mono">selflearning_status / shortfalls / verify</td><td>Weak searches become an "add context" to-do; after learning promotion, the search is replayed and verified as improved</td></tr>
+        <tr><td class="mono">datapack_create / describe</td><td>One governed datapack (<code>support-agents</code>) for the whole support team</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Postgres inside the context</h3>
+      <p class="small muted">Structured ticket, review and trace records are stored either in SQLite (offline demo) or in the datapack's own <b>Postgres endpoint (YugabyteDB YSQL)</b> — set <code>MEKO_PG_DSN</code> to the connection string from the Meko datapack portal; the same tables are created with <code>sql/schema.sql</code>. Agents then query structured data (same-family tickets, open escalations) beside the unstructured memory and knowledge in the same datapack.</p>
+      <h3 style="margin-top:14px">Multi-agent + human-in-the-loop</h3>
+      <p class="small muted"><b>triage-agent</b> classifies and recalls → <b>resolver-agent</b> reuses or drafts → <b>escalation-agent</b> waits for the L2 human, then saves + promotes the learning → <b>knowledge-agent</b> verifies the gap closed. Nothing is stored in shared memory without a human approval.</p>
+      <h3 style="margin-top:14px">Self-learning status (from this run)</h3>
+      <div id="selflearning"></div>
+    </div>
+  </div>
+</section>
+
+<section id="architecture">
+  <h2>Architecture</h2>
+  <div class="arch">
+    <div class="archbox">
+      <h3>Agents</h3>
+      <div class="item"><b>triage-agent</b><br><span class="muted small">classify → context_search → reuse or investigate</span></div>
+      <div class="item"><b>resolver-agent</b><br><span class="muted small">reuse learning (memory_get_by_id) or draft from KB (knowledgebase_search)</span></div>
+      <div class="item"><b>escalation-agent</b><br><span class="muted small">human L2 approves → memory_add → memory_promote</span></div>
+      <div class="item"><b>knowledge-agent</b><br><span class="muted small">selflearning_verify → prove the weak search improved</span></div>
+    </div>
+    <div class="arrow">── MCP ──▶<br><span class="mono small">tools/call</span><br>◀── SSE / JSON</div>
+    <div class="archbox">
+      <h3>Meko datapack · <span class="mono">support-agents</span></h3>
+      <div class="item">💬 <b>Conversations</b> + decision traces · reasoning · plan · tokens</div>
+      <div class="item">🧠 <b>Memory</b> · private → promoted → <b>shared learnings</b></div>
+      <div class="item">📚 <b>Knowledge base</b> · 10-doc support handbook</div>
+      <div class="item">📦 <b>Artifacts</b> · resolution report, learnings export</div>
+      <div class="item">🔎 <b>Self-learning</b> · low-match searches → add-context to-do → verify replay</div>
+      <div class="item">🐘 <b>Postgres endpoint (YSQL)</b> · tickets · reviews · traces <span class="muted">(optional, <code>MEKO_PG_DSN</code>)</span></div>
+      <div class="item muted small">Meko Cloud: <code>https://mcp.mekodata.ai/mcp</code> · offline demo: LocalMeko (SQLite, same tool contract)</div>
+    </div>
+  </div>
+</section>
+
+<section id="learnings">
+  <h2>Shared learnings promoted in this run <span class="pill green" id="learnCount"></span></h2>
+  <p class="lead">Each one was written by the escalation agent after an L2 approval, saved with <code>memory_add</code>, then promoted with <code>memory_promote</code>. Any agent can now recall it with <code>context_search</code>.</p>
+  <div class="grid g2" id="learningsList"></div>
+</section>
+
+<section id="tickets">
+  <h2>All 48 tickets <span class="pill">Meko arm vs baseline</span></h2>
+  <div class="row" style="margin-bottom:8px">
+    <button class="btn ghost" data-filter="meko">Meko arm</button>
+    <button class="btn ghost" data-filter="baseline">Baseline arm</button>
+    <button class="btn ghost" data-filter="all">All</button>
+    <span class="note" id="ticketFilterInfo"></span>
+  </div>
+  <div class="scroll"><table id="ticketsTable"></table></div>
+</section>
+
+<footer>
+  <div>EchoDesk · ContextCon: Remember Everything (Yugabyte / Meko, HackerEarth) · Theme 02 Agentic support — Never Solve It Twice · MIT License.</div>
+  <div style="margin-top:6px">This page is generated from real output of <code>python -m echo_desk.cli eval</code> (<code>docs/data.json</code>). The offline engine (LocalMeko) implements the documented Meko MCP tool contract for a zero-account demo; cloud mode uses Meko Cloud with an API key. Numbers are from the offline deterministic reasoner — see <code>results/report.md</code> for methodology.</div>
+</footer>
+</div>
+
+<script>
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (n) => Number(n ?? 0).toLocaleString('en-US');
+let D = null, step = 0;
+
+function agentClass(agent){ return agent.includes('triage') ? '' : agent.includes('resolver') ? 'resolver' : agent.includes('escalation') ? 'escalation' : 'knowledge'; }
+function agentIcon(agent){ return agent.includes('triage') ? '🧭' : agent.includes('resolver') ? '🧩' : agent.includes('escalation') ? '🧑‍⚖️' : '📈'; }
+
+function eventHtml(ev){
+  let h = `<div class="event ${agentClass(ev.agent)}">
+    <div class="head"><span class="agent">${agentIcon(ev.agent)} ${esc(ev.agent)}</span><span class="pill">${esc(ev.action)}</span>
+    <span>tokens ${fmt(ev.input_tokens)} + ${fmt(ev.output_tokens)}</span><span>${Number(ev.latency_ms||0).toFixed(1)} ms</span></div>
+    <div class="sum">${esc(ev.summary)}</div>`;
+  const tools = (ev.tool_calls||[]).map(t => `<span class="pill violet mono">${esc(t.tool)}</span>`).join(' ');
+  if(tools) h += `<div style="margin-top:6px">${tools}</div>`;
+  const d = ev.details || {};
+  if(d.context_search){
+    const cs = d.context_search;
+    h += `<div class="evgrid">`;
+    for(const [key,label] of [['memory','memory · shared learnings'],['knowledge_base','knowledge base'],['conversation','conversations']]){
+      const hits = (cs[key]||[]).slice(0,3);
+      h += `<div class="bucket"><h4>${label} · ${hits.length ? 'top '+hits[0].score.toFixed(2) : 'no hits'}</h4>`;
+      if(!hits.length) h += `<div class="small muted">—</div>`;
+      for(const hit of hits){
+        const kind = (hit.metadata||{}).kind ? `<span class="pill green">${esc(hit.metadata.kind)}</span>` : '';
+        h += `<div class="hit"><div class="hs">${hit.score.toFixed(2)} ${kind} <span class="mono muted small">${esc(hit.id||'')}</span></div>
+          <div class="bar"><i style="width:${Math.min(100,hit.score*100)}%"></i></div>
+          <div class="ht">${esc(hit.text||'')}</div></div>`;
+      }
+      h += `</div>`;
+    }
+    h += `</div>`;
+    if(d.threshold) h += `<div class="note" style="margin-top:6px">Decision: <b>${esc(d.decision||'')}</b> · shared learning threshold ${d.threshold} · shared-memory match ${Number(cs.memory_score||0).toFixed(2)} · overall context ${Number(cs.score||0).toFixed(2)} (${esc(cs.band||'')})</div>`;
+  }
+  if(ev.action === 'resolve_reuse'){
+    h += `<div class="resolution"><b>Resolution (reused ${esc(d.learning_id||'')})</b>\n${esc(d.resolution||'')}</div>`;
+  }
+  if(ev.action === 'save_learning'){
+    h += `<div class="resolution"><b>Learning saved & promoted (${esc(d.memory_id||'')})</b>\n${esc(d.learning_text||'')}</div>`;
+  }
+  if(ev.action === 'verify_gap' && d.verify){
+    h += `<div class="note" style="margin-top:6px">selflearning_verify → <b>${esc(d.verify.outcome)}</b>: ${esc(d.verify.before)} → ${esc(d.verify.after)} for search <span class="mono">${esc(d.log_id||'')}</span></div>`;
+  }
+  h += `</div>`;
+  return h;
+}
+
+function ticketHtml(t, pill){
+  return `<div class="ticket"><div class="subj">${esc(t.subject)} ${pill||''}</div>
+    <div class="meta">${esc(t.id)} · ${esc(t.channel)} · ${esc(t.customer)} · ${esc(t.language)} · ${esc(t.created_at||'')}</div>
+    <div class="body">${esc(t.body)}</div></div>`;
+}
+
+function renderStepbar(){
+  const labels = ['1 · T-1001 arrives → investigate', '2 · L2 approves → shared learning', '3 · T-1013 repeat → reuse'];
+  $('#stepbar').innerHTML = labels.map((l,i)=>`<span class="stepdot ${step>i?'done':step===i?'active':''}">${step>i?'✓ ':''}${l}</span>`).join('');
+  $('#btn-run1').disabled = step >= 1;
+  $('#btn-approve').disabled = step !== 1;
+  $('#btn-run2').disabled = step !== 2;
+}
+
+function renderDemo(){
+  if(!D || !D.demo || !D.demo.first_time) return;
+  const first = D.demo.first_time, rep = D.demo.repeat;
+  $('#demoFirst').innerHTML = ticketHtml(first.ticket, '<span class="pill blue">first-time issue</span>') + (step>=1 ? first.events.filter(e=>['triage','resolve_investigate','request_review'].includes(e.action)).map(eventHtml).join('') : '');
+  if(step>=1){
+    const rid = first.outcome.review_id;
+    const rev = (D.reviews||[]).find(r=>r.review_id===rid) || {};
+    const ref = rev.l2_reference || {};
+    $('#demoReview').innerHTML = `<div class="review"><h3>🧑‍⚖️ L2 human review queue <span class="pill amber">pending · ${esc(rid)}</span></h3>
+      <div class="small muted">Draft from the resolver (pending verification):</div>
+      <div class="small" style="white-space:pre-wrap;margin:6px 0">${esc(rev.draft_resolution||'')}</div>
+      <div class="small muted">L2 verified fix to confirm:</div>
+      <ol class="small">${(ref.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+      <div class="note" style="margin-top:6px">Nothing is written to shared memory until a human approves. Approved by: ${esc(ref.note||'L2')} ${step>=2?'<span class="pill green">approved ✓</span>':'<span class="pill amber">waiting for approval</span>'}</div></div>`;
+  } else { $('#demoReview').innerHTML = ''; }
+  if(step>=2){
+    $('#demoLearning').innerHTML = first.events.filter(e=>['save_learning','verify_gap'].includes(e.action)).map(eventHtml).join('');
+  } else { $('#demoLearning').innerHTML = ''; }
+  if(step>=3 && rep){
+    $('#demoRepeat').innerHTML = `<div style="margin-top:18px">${ticketHtml(rep.ticket, '<span class="pill green">repeat · paraphrased</span>')}</div>` + rep.events.map(eventHtml).join('');
+  } else if(step===2 && rep){ $('#demoRepeat').innerHTML = `<p class="note" style="margin-top:14px">Next: <b>${esc(rep.ticket.id)}</b> — “${esc(rep.ticket.subject)}”</p>`; }
+  else { $('#demoRepeat').innerHTML = ''; }
+  renderStepbar();
+}
+
+function renderKpis(){
+  const m = D.summary.meko.overall, b = D.summary.baseline.overall, c = D.summary.comparison;
+  const kpis = [
+    [c.total_token_reduction_pct + '%', 'fewer tokens than baseline', `${fmt(m.total_tokens)} vs ${fmt(b.total_tokens)} total`],
+    [c.escalation_reduction_pct + '%', 'fewer human escalations', `${m.escalations} vs ${b.escalations} escalations`],
+    [m.reused + ' / ' + D.summary.meko.by_stage.repeat.tickets, 'repeats resolved by reusing a learning', `${m.reuse_rate*100}% of all tickets`],
+    [c.meko_repeat_vs_baseline_repeat.token_reduction_pct + '%', 'fewer tokens on the same repeat tickets', `quality ${m.avg_quality} vs ${b.avg_quality}`],
+  ];
+  $('#kpis').innerHTML = kpis.map(k=>`<div class="card kpi"><div class="num">${esc(k[0])}</div><div class="label">${esc(k[1])}</div><div class="label">${esc(k[2])}</div></div>`).join('');
+  $('#totMeko').textContent = fmt(m.total_tokens); $('#totBase').textContent = fmt(b.total_tokens);
+  $('#engineName').textContent = D.meta.engine;
+}
+
+function chartBars(el, items){
+  const max = Math.max(...items.map(i=>i.value), 1);
+  el.innerHTML = items.map(i=>`<div><div class="lbl"><span>${esc(i.label)}</span><b>${esc(i.display)}</b></div>
+    <div class="bar" style="height:14px"><i style="width:${Math.max(2,i.value/max*100)}%;background:${i.color}"></i></div></div>`).join('');
+}
+
+function renderCharts(){
+  const m = D.summary.meko, b = D.summary.baseline;
+  chartBars($('#chartTokens'), [
+    {label:'EchoDesk + Meko · avg tokens / ticket', value:m.overall.avg_tokens, display:fmt(m.overall.avg_tokens), color:'linear-gradient(90deg,#2c63d6,#7a5de0)'},
+    {label:'Baseline · avg tokens / ticket', value:b.overall.avg_tokens, display:fmt(b.overall.avg_tokens), color:'#4a5285'},
+    {label:'Meko repeat · avg tokens / ticket', value:m.by_stage.repeat.avg_tokens, display:fmt(m.by_stage.repeat.avg_tokens), color:'#3ddc97'},
+    {label:'Meko first-time · avg tokens / ticket', value:m.by_stage.first_time.avg_tokens, display:fmt(m.by_stage.first_time.avg_tokens), color:'#ffcc66'},
+  ]);
+  chartBars($('#chartEsc'), [
+    {label:'EchoDesk + Meko · escalations', value:m.overall.escalations, display:m.overall.escalations+' / 48', color:'linear-gradient(90deg,#2c63d6,#7a5de0)'},
+    {label:'Baseline · escalations', value:b.overall.escalations, display:b.overall.escalations+' / 48', color:'#4a5285'},
+    {label:'Meko repeat · escalations', value:m.by_stage.repeat.escalations, display:m.by_stage.repeat.escalations+' / '+m.by_stage.repeat.tickets, color:'#3ddc97'},
+    {label:'Meko first-time · escalations', value:m.by_stage.first_time.escalations, display:m.by_stage.first_time.escalations+' / '+m.by_stage.first_time.tickets, color:'#ffcc66'},
+  ]);
+}
+
+function renderStageTables(){
+  const m = D.summary.meko, b = D.summary.baseline, c = D.summary.comparison;
+  $('#stageTable').innerHTML = `<tr><th>Metric</th><th>First-time (12)</th><th>Repeat (36)</th><th>Repeat vs first-time</th></tr>
+    <tr><td>Avg tokens / ticket</td><td>${fmt(m.by_stage.first_time.avg_tokens)}</td><td>${fmt(m.by_stage.repeat.avg_tokens)}</td><td><b>${c.meko_repeat_vs_first_time.token_reduction_pct}% lower</b></td></tr>
+    <tr><td>Avg steps / ticket</td><td>${m.by_stage.first_time.avg_steps}</td><td>${m.by_stage.repeat.avg_steps}</td><td><b>${c.meko_repeat_vs_first_time.step_reduction_pct}% lower</b></td></tr>
+    <tr><td>Escalations</td><td>${m.by_stage.first_time.escalations}</td><td>${m.by_stage.repeat.escalations}</td><td><b>${c.meko_repeat_vs_first_time.escalation_reduction_pct}% lower</b></td></tr>
+    <tr><td>Reused learnings</td><td>${m.by_stage.first_time.reused}</td><td>${m.by_stage.repeat.reused}</td><td>—</td></tr>
+    <tr><td>Avg quality</td><td>${m.by_stage.first_time.avg_quality}</td><td>${m.by_stage.repeat.avg_quality}</td><td>—</td></tr>`;
+  $('#repeatTable').innerHTML = `<tr><th>Metric</th><th>Meko (repeat)</th><th>Baseline (repeat)</th><th>Change</th></tr>
+    <tr><td>Avg tokens / ticket</td><td>${fmt(m.by_stage.repeat.avg_tokens)}</td><td>${fmt(b.by_stage.repeat.avg_tokens)}</td><td><b>${c.meko_repeat_vs_baseline_repeat.token_reduction_pct}% lower</b></td></tr>
+    <tr><td>Avg steps / ticket</td><td>${m.by_stage.repeat.avg_steps}</td><td>${b.by_stage.repeat.avg_steps}</td><td><b>${c.meko_repeat_vs_baseline_repeat.step_reduction_pct}% lower</b></td></tr>
+    <tr><td>Escalations</td><td>${m.by_stage.repeat.escalations}</td><td>${b.by_stage.repeat.escalations}</td><td><b>${c.meko_repeat_vs_baseline_repeat.escalation_reduction_pct}% lower</b></td></tr>
+    <tr><td>Avg quality</td><td>${m.by_stage.repeat.avg_quality}</td><td>${b.by_stage.repeat.avg_quality}</td><td>equal</td></tr>`;
+}
+
+function renderMeko(){
+  const sl = D.selflearning || {};
+  const bands = sl.bands || {};
+  const artifacts = (D.meta && D.meta.artifacts) || [];
+  $('#selflearning').innerHTML = `<div class="kv"><span>context searches logged</span><b>${sl.searches ?? '—'}</b></div>
+    <div class="kv"><span>high / mid / low shared-memory match</span><b>${bands.high ?? 0} / ${bands.mid ?? 0} / ${bands.low ?? 0}</b></div>
+    <div class="kv"><span>open self-learning to-do</span><b>${(sl.todos||[]).map(t=>esc(t.todo_id)+' ('+t.count+')').join(', ') || 'none'}</b></div>
+    <div class="kv"><span>artifacts stored via <code>artifact_put</code></span><b>${artifacts.map(a=>esc(a.filename)).join(', ') || '—'}</b></div>
+    <p class="note">Low- and mid-band searches are the first-time issues before a verified learning matched (plus one weaker repeat at 0.63, still reused). Each first-time search was replayed with <code>selflearning_verify</code> after the learning was promoted and came back <b>improved</b>.</p>`;
+}
+
+function renderLearnings(){
+  const items = D.learnings || [];
+  $('#learnCount').textContent = items.length + ' learnings';
+  $('#learningsList').innerHTML = items.map(l=>`<div class="learn-card"><div class="id mono">${esc(l.memory_id)} · ticket ${esc(l.ticket_id)} · ${esc(l.approved_by||'L2')}</div>
+    <h3 style="margin-top:3px">${esc(l.title)}</h3>
+    <div class="small" style="white-space:pre-wrap;max-height:170px;overflow:auto;color:#cfd6fb">${esc(l.text)}</div>
+    <div class="aliases">${(l.aliases||[]).slice(0,8).map(a=>`<span class="pill">${esc(a)}</span>`).join('')}</div></div>`).join('');
+}
+
+let ticketFilter = 'meko';
+function renderTickets(){
+  const rows = (D.per_ticket||[]).filter(r=>ticketFilter==='all'||r.arm===ticketFilter);
+  $('#ticketFilterInfo').textContent = rows.length + ' rows';
+  $('#ticketsTable').innerHTML = `<tr><th>arm</th><th>ticket</th><th>family</th><th>stage</th><th>reused</th><th>quality</th><th>steps</th><th>tool calls</th><th>tokens</th><th>escalations</th><th>learning</th></tr>` +
+    rows.map(r=>`<tr><td>${esc(r.arm)}</td><td class="mono">${esc(r.ticket_id)}</td><td>${esc(r.family_id)}</td><td>${esc(r.stage)}</td><td>${r.reused?'<span class="pill green">yes</span>':'—'}</td><td>${r.quality}</td><td>${r.steps}</td><td>${r.tool_calls}</td><td>${fmt(r.total_tokens)}</td><td>${r.escalations}</td><td class="mono small">${esc(r.learning_id||'')}</td></tr>`).join('');
+}
+
+function init(){
+  if(!D) return;
+  step = 0;
+  $('#btn-run1').onclick = ()=>{ step = Math.max(step,1); renderDemo(); };
+  $('#btn-approve').onclick = ()=>{ step = 2; renderDemo(); };
+  $('#btn-run2').onclick = ()=>{ step = 3; renderDemo(); };
+  $('#btn-reset').onclick = ()=>{ step = 0; renderDemo(); };
+  $$('[data-filter]').forEach(b=>b.onclick=()=>{ ticketFilter=b.dataset.filter; renderTickets(); });
+  renderStepbar(); renderDemo(); renderKpis(); renderCharts(); renderStageTables(); renderMeko(); renderLearnings(); renderTickets();
+}
+fetch('data.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(d=>{ D=d; init(); }).catch(e=>{ $('#loaderr').style.display='block'; console.error(e); });
+</script>
+</body>
+</html>
