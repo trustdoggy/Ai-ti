@@ -1,7 +1,7 @@
 # EchoDesk — ContextCon submission copy (English)
 
 Use these blocks for the HackerEarth submission form (Submit Now → select Theme 02) and the GitHub
-repository description. Replace the bracketed placeholders with the final URLs.
+repository description. Final URLs are filled in below.
 
 ## Form fields
 
@@ -9,9 +9,9 @@ repository description. Replace the bracketed placeholders with the final URLs.
 - **Project name:** EchoDesk
 - **Tagline:** Support agents that never solve the same issue twice.
 - **Team:** solo (1 member)
-- **Demo link:** [https://<your-account>.github.io/<repo>/ — the static demo in `docs/index.html`]
-- **Repository URL:** [https://github.com/<your-account>/<repo>]
-- **Video URL (under 5 minutes):** [public video link — upload `media/echodesk-demo.mp4` (3:58, 1080p; AI-generated English narration + burned-in English captions)]
+- **Demo link:** https://trustdoggy.github.io/Ai-ti/echodesk/ — the static demo in `docs/index.html`
+- **Repository URL:** https://github.com/trustdoggy/Ai-ti/tree/gh-pages/echodesk
+- **Video URL (under 5 minutes):** https://youtu.be/ozBBaHagYAY — `media/echodesk-demo.mp4` (3:58, 1080p; AI-generated English narration + burned-in English captions)
 - **Presentation:** `docs/EchoDesk_ContextCon_pitch_deck.pptx` (8 slides) — also attached to the HackerEarth draft
 - **Source code archive:** `downloads/echodesk-contextcon-source.zip` (this repository without `media/`)
 - **Architecture diagram:** `docs/architecture.png`
