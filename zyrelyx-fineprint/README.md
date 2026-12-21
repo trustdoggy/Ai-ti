@@ -6,7 +6,7 @@
 
 - **Live demo (GitHub Pages, zero setup, no key needed):** <https://trustdoggy.github.io/Ai-ti/zyrelyx-fineprint/app/>
 - **Public source (this folder on the `gh-pages` branch):** <https://github.com/trustdoggy/Ai-ti/tree/gh-pages/zyrelyx-fineprint>
-- **Demo video script (2:30–3:30 walkthrough):** [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md)
+- **Demo video (2:57, live app capture + AI narration + burned-in English captions, public on YouTube):** <https://youtu.be/XXPCakIVXpo> · script: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md)
 - **Architecture & setup summary:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - **Rulebook + sources:** [`docs/RULES.md`](docs/RULES.md)
 - **Evaluation (measured numbers):** [`docs/EVAL.md`](docs/EVAL.md)

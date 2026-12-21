@@ -2,7 +2,7 @@
 
 **Zyrelyx Global AI Hackathon** · Challenge ID 32231 · solo participant · individual student project
 
-> **Submission status note:** this file is the ready-to-paste submission copy. The working build, live deployment, public source and all documentation are complete. The **technical walkthrough video is not yet recorded** — the shot-by-shot script is in [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md); record it (2–4 min, Public/Unlisted on YouTube) and paste the URL into the Devpost form and into the demo URL field of this file before final submission.
+> **Submission status note:** this file is the ready-to-paste submission copy. The working build, live deployment, public source, documentation and the **technical walkthrough video** are complete. The **2:57 demo video is public on YouTube (PET뮤직):** https://youtu.be/XXPCakIVXpo — paste the copy below into the Devpost project form; the final `Submit project` click is made by the entrant.
 
 ---
 
@@ -19,7 +19,7 @@ Paste any brand deal. Five agents read the fine print, tell you what to fix, wha
 - **Live demo:** https://trustdoggy.github.io/Ai-ti/zyrelyx-fineprint/app/
 - **Source code (public):** https://github.com/trustdoggy/Ai-ti/tree/gh-pages/zyrelyx-fineprint
 - **Architecture & setup summary:** https://github.com/trustdoggy/Ai-ti/blob/gh-pages/zyrelyx-fineprint/docs/ARCHITECTURE.md
-- **Demo video (2–4 min, Public/Unlisted):** _to be recorded — see DEMO_SCRIPT.md_
+- **Demo video (2:57, 1080p, Public on YouTube):** https://youtu.be/XXPCakIVXpo
 - **Run locally:** `python3 -m http.server 8000 --directory app` → http://127.0.0.1:8000
 
 ## Inspiration
