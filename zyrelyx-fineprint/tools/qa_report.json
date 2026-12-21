@@ -1,7 +1,7 @@
 {
   "project": "Fineprint — provenance-locked deal desk for creator sponsorships",
   "hackathon": "Zyrelyx Global AI Hackathon (Devpost challenge 32231)",
-  "generated_at": "2026-12-21T01:41:35.544279+00:00",
+  "generated_at": "2026-12-21T01:42:50.964839+00:00",
   "environment": {
     "node": "v22.24.0",
     "python": "3.12.16"
@@ -19,7 +19,7 @@
       "cancelled": 0,
       "skipped": 0,
       "todo": 0,
-      "duration_ms": 873.338875
+      "duration_ms": 868.755472
     },
     "ok": true
   },
@@ -122,7 +122,9 @@
       "tools/screenshots/16-desk-resume-banner.png",
       "tools/screenshots/17-settings.png",
       "tools/screenshots/18-mobile-desk.png",
-      "tools/screenshots/19-mobile-brief.png"
+      "tools/screenshots/19-mobile-brief.png",
+      "tools/screenshots/20-live-github-pages-evidence.png",
+      "tools/screenshots/20-live-github-pages-evidence.png"
     ],
     "golden_results": "tools/results/golden_results.json",
     "e2e_results": "tools/results/e2e_results.json",
@@ -131,7 +133,22 @@
   "deployment": {
     "live_url": "https://trustdoggy.github.io/Ai-ti/zyrelyx-fineprint/app/",
     "repo_url": "https://github.com/trustdoggy/Ai-ti/tree/gh-pages/zyrelyx-fineprint",
-    "commit": null
+    "commit": "198beccd90f6fca99246423d5943a9fb2b96d31a",
+    "live_verified_at": "2026-12-21T01:42:50.985351+00:00",
+    "live_verification": {
+      "method": "Playwright headless Chromium, fresh browser context (incognito-equivalent), live URL",
+      "url": "https://trustdoggy.github.io/Ai-ti/zyrelyx-fineprint/app/",
+      "result": {
+        "title_ok": true,
+        "risky_run_status": "done",
+        "findings": 14,
+        "injection_banner": 1,
+        "chain_verify": "verified (6 entries)",
+        "tamper": "FAILED at block #2 (hash_mismatch)",
+        "console_errors": 0
+      },
+      "screenshot": "tools/screenshots/20-live-github-pages-evidence.png"
+    }
   },
   "limitations": [
     "Golden set is 12 synthetic contracts authored with the engine; 12/12 reflects in-distribution accuracy, not open-world legal accuracy.",
