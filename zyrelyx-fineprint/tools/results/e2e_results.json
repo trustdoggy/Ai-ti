@@ -1,0 +1,311 @@
+{
+  "tool": "playwright/chromium headless (Python)",
+  "ran_at": "2026-12-21T01:38:35.116390+00:00",
+  "duration_sec": 21.0,
+  "checks_total": 53,
+  "checks_passed": 53,
+  "checks_failed": 0,
+  "console_errors": [],
+  "downloads": [
+    {
+      "file": "downloaded.ics",
+      "bytes": 3824
+    },
+    {
+      "file": "downloaded-bundle.json",
+      "bytes": 57819
+    },
+    {
+      "file": "downloaded-evidence-pack.md",
+      "bytes": 14359
+    }
+  ],
+  "screenshots": [
+    "tools/screenshots/01-desk.png",
+    "tools/screenshots/02-trace.png",
+    "tools/screenshots/03-brief.png",
+    "tools/screenshots/04-brief-citation-drawer.png",
+    "tools/screenshots/05-findings-injection-negotiation.png",
+    "tools/screenshots/06-finding-R01-redlines.png",
+    "tools/screenshots/07-finding-R11-disclosure.png",
+    "tools/screenshots/08-timeline.png",
+    "tools/screenshots/09-timeline-draft-approved.png",
+    "tools/screenshots/10-timeline-drafts.png",
+    "tools/screenshots/11-evidence-verified.png",
+    "tools/screenshots/12-evidence-tampered.png",
+    "tools/screenshots/13-findings-ko.png",
+    "tools/screenshots/14-gaming-benign.png",
+    "tools/screenshots/15-affiliate-timeline.png",
+    "tools/screenshots/16-desk-resume-banner.png",
+    "tools/screenshots/17-settings.png",
+    "tools/screenshots/18-mobile-desk.png",
+    "tools/screenshots/19-mobile-brief.png"
+  ],
+  "checks": [
+    {
+      "name": "page title",
+      "ok": true,
+      "detail": "Fineprint — provenance-locked deal desk for creator sponsorships"
+    },
+    {
+      "name": "desk view renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4 sample cards",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "mode pill demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "empty document shows error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sample ugc_beauty_risky run status done",
+      "ok": true,
+      "detail": "done"
+    },
+    {
+      "name": "trace has 5 steps",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "brief rows >= 25",
+      "ok": true,
+      "detail": "29"
+    },
+    {
+      "name": "document drawer highlights cited span",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "risky sample: 14 findings",
+      "ok": true,
+      "detail": "14"
+    },
+    {
+      "name": "injection banner visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "negotiation script 3 cards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "timeline items >= 10",
+      "ok": true,
+      "detail": "11"
+    },
+    {
+      "name": "contradiction cards >= 3",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "4 draft messages",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "drafts all start as DRAFT",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ics download is a VCALENDAR",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ics has VEVENTs",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "name": "draft approval flips to Approved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chain verifies",
+      "ok": true,
+      "detail": "✓ Chain verified (7 entries)"
+    },
+    {
+      "name": "bundle schema",
+      "ok": true,
+      "detail": "fineprint.bundle.v1"
+    },
+    {
+      "name": "bundle chain has 7 entries after approval",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "bundle contains 14 findings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "evidence pack markdown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tamper demo fails verification",
+      "ok": true,
+      "detail": "✗ Integrity check FAILED — block #2 (hash_mismatch)"
+    },
+    {
+      "name": "restored chain verifies again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Korean UI heading",
+      "ok": true,
+      "detail": "위험 조항"
+    },
+    {
+      "name": "sample gaming_benign run status done",
+      "ok": true,
+      "detail": "done"
+    },
+    {
+      "name": "gaming benign: 0 findings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "gaming benign: no injection banner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sample affiliate_ambig run status done",
+      "ok": true,
+      "detail": "done"
+    },
+    {
+      "name": "affiliate: findings >= 6",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "affiliate: missing posting deadline flagged",
+      "ok": true,
+      "detail": "contradictions & watch-outs\nmedium the document states no posting deadline; the plan uses the anchor date mon, jan 4, 2027. agree a firm date in writing.\nmedium no approval turnaround is stated; the p"
+    },
+    {
+      "name": "sample injection_attack run status done",
+      "ok": true,
+      "detail": "done"
+    },
+    {
+      "name": "injection sample: banner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "injection sample: R05 conflict flagged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "injection sample: R04 flagged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "custom doc done",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "custom doc flags R05 (net-90)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "custom doc flags R07 (no kill fee)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "custom anchor date used",
+      "ok": true,
+      "detail": "ANCHOR POSTING DATE Sat, Jun 12, 2027 (user) · Asia/Seoul → America/New_York\n📅 Download .ics"
+    },
+    {
+      "name": "custom doc chain verifies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "saved run offers resume",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "resumed run is done",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "partial checkpoint resumes to done",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "resumed trace keeps history and appends steps",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "resumed run re-ran sentinel and sealed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "API key never persisted to localStorage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "API key kept in sessionStorage only",
+      "ok": true,
+      "detail": "sk-dummy-key-not-real"
+    },
+    {
+      "name": "live mode pill shows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "delete data returns to desk",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "delete data clears saved run",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "delete data clears session key",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

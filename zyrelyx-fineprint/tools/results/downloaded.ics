@@ -1,0 +1,124 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fineprint//Deal Desk//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Fineprint — Lumière Beauty Inc x Mina Park
+X-WR-TIMEZONE:Asia/Seoul
+BEGIN:VEVENT
+UID:fineprint-run_fff707517db5-product_receipt@fineprint.local
+DTSTAMP:20270305T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Product / samples received
+DESCRIPTION:Assumed planning date — confirm the actual delivery date with the brand.\nTimezones: creator Asia/Seoul\, brand America/New_York
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Product / samples received
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fineprint-run_fff707517db5-draft_due@fineprint.local
+DTSTAMP:20270312T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:First draft due to Brand
+DESCRIPTION:Send the draft with the disclosure line already in place.\nTimezones: creator Asia/Seoul\, brand America/New_York
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:First draft due to Brand
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fineprint-run_fff707517db5-posting@fineprint.local
+DTSTAMP:20270315T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Post / publish content
+DESCRIPTION:Deliverables: 2 Instagram Reels\, 1 TikTok video.\nTimezones: creator Asia/Seoul\, brand America/New_York
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Post / publish content
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fineprint-run_fff707517db5-invoice@fineprint.local
+DTSTAMP:20270316T000000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+SUMMARY:Send invoice
+DESCRIPTION:Invoice $1\,200 per the agreed terms\; keep the sent copy.\nTimezones: creator Asia/Seoul\, brand America/New_York
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Send invoice
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fineprint-run_fff707517db5-approval_due@fineprint.local
+DTSTAMP:20270317T000000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:Brand approval / feedback due
+DESCRIPTION:Assumed 3 business days after the draft — the contract states no SLA.\nTimezones: creator Asia/Seoul\, brand America/New_York
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Brand approval / feedback due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fineprint-run_fff707517db5-followup_1@fineprint.local
+DTSTAMP:20270614T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:Payment reminder #1
+DESCRIPTION:Friendly reminder on the due date.\nTimezones: creator Asia/Seoul\, brand America/New_York
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Payment reminder #1
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fineprint-run_fff707517db5-payment_due@fineprint.local
+DTSTAMP:20270614T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:Payment due
+DESCRIPTION:Net-90 from invoice date Tue\, Mar 16\, 2027.\nTimezones: creator Asia/Seoul\, brand America/New_York
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Payment due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fineprint-run_fff707517db5-followup_2@fineprint.local
+DTSTAMP:20270621T000000Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270622
+SUMMARY:Payment reminder #2 (+7 days)
+DESCRIPTION:Firm reminder\; reference the late-fee clause if one exists.\nTimezones: creator Asia/Seoul\, brand America/New_York
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Payment reminder #2 (+7 days)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fineprint-run_fff707517db5-escalation@fineprint.local
+DTSTAMP:20270705T000000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:Final notice / escalation (+21 days)
+DESCRIPTION:Final demand before formal dispute steps.\nTimezones: creator Asia/Seoul\, brand America/New_York
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Final notice / escalation (+21 days)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

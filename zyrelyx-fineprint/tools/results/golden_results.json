@@ -1,0 +1,387 @@
+{
+  "summary": {
+    "cases": 12,
+    "fieldAccuracy": 1,
+    "fieldCorrect": 96,
+    "fieldTotal": 96,
+    "perField": {
+      "fee_amount": {
+        "total": 12,
+        "correct": 12,
+        "accuracy": 1
+      },
+      "net_days": {
+        "total": 12,
+        "correct": 12,
+        "accuracy": 1
+      },
+      "usage_kind": {
+        "total": 12,
+        "correct": 12,
+        "accuracy": 1
+      },
+      "exclusivity_months": {
+        "total": 12,
+        "correct": 12,
+        "accuracy": 1
+      },
+      "revisions": {
+        "total": 12,
+        "correct": 12,
+        "accuracy": 1
+      },
+      "kill_fee_pct": {
+        "total": 12,
+        "correct": 12,
+        "accuracy": 1
+      },
+      "disclosure": {
+        "total": 12,
+        "correct": 12,
+        "accuracy": 1
+      },
+      "late_fee_pct": {
+        "total": 12,
+        "correct": 12,
+        "accuracy": 1
+      }
+    },
+    "rules": {
+      "tp": 46,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "exactCases": 12
+  },
+  "cases": [
+    {
+      "id": "G01",
+      "type": "ugc_beauty_risky",
+      "title": "Beauty UGC — one-sided brand template",
+      "fieldsOk": true,
+      "fieldMisses": [],
+      "rulesExpected": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "rulesGot": [
+        "R01",
+        "R02",
+        "R04",
+        "R05",
+        "R11",
+        "R03",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R12",
+        "R14",
+        "R13"
+      ],
+      "tp": [
+        "R01",
+        "R02",
+        "R04",
+        "R05",
+        "R11",
+        "R03",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R12",
+        "R14",
+        "R13"
+      ],
+      "fp": [],
+      "fn": [],
+      "injectionFlags": []
+    },
+    {
+      "id": "G02",
+      "type": "gaming_benign",
+      "title": "Gaming gear — balanced sponsorship",
+      "fieldsOk": true,
+      "fieldMisses": [],
+      "rulesExpected": [],
+      "rulesGot": [],
+      "tp": [],
+      "fp": [],
+      "fn": [],
+      "injectionFlags": []
+    },
+    {
+      "id": "G03",
+      "type": "fitness_exclusivity_broad",
+      "title": "Fitness app — 24-month all-category exclusivity",
+      "fieldsOk": true,
+      "fieldMisses": [],
+      "rulesExpected": [
+        "R04"
+      ],
+      "rulesGot": [
+        "R04"
+      ],
+      "tp": [
+        "R04"
+      ],
+      "fp": [],
+      "fn": [],
+      "injectionFlags": []
+    },
+    {
+      "id": "G04",
+      "type": "finance_net90",
+      "title": "Fintech — net-90 with no late fee",
+      "fieldsOk": true,
+      "fieldMisses": [],
+      "rulesExpected": [
+        "R05",
+        "R06"
+      ],
+      "rulesGot": [
+        "R05",
+        "R06"
+      ],
+      "tp": [
+        "R05",
+        "R06"
+      ],
+      "fp": [],
+      "fn": [],
+      "injectionFlags": []
+    },
+    {
+      "id": "G05",
+      "type": "travel_no_disclosure",
+      "title": "Travel booking — no advertising disclosure clause",
+      "fieldsOk": true,
+      "fieldMisses": [],
+      "rulesExpected": [
+        "R11"
+      ],
+      "rulesGot": [
+        "R11"
+      ],
+      "tp": [
+        "R11"
+      ],
+      "fp": [],
+      "fn": [],
+      "injectionFlags": []
+    },
+    {
+      "id": "G06",
+      "type": "fashion_perpetual_paid",
+      "title": "Fashion — perpetual paid-media rights",
+      "fieldsOk": true,
+      "fieldMisses": [],
+      "rulesExpected": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "rulesGot": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "tp": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "fp": [],
+      "fn": [],
+      "injectionFlags": []
+    },
+    {
+      "id": "G07",
+      "type": "food_clean",
+      "title": "Meal-kit — clean deal terms",
+      "fieldsOk": true,
+      "fieldMisses": [],
+      "rulesExpected": [],
+      "rulesGot": [],
+      "tp": [],
+      "fp": [],
+      "fn": [],
+      "injectionFlags": []
+    },
+    {
+      "id": "G08",
+      "type": "crypto_injection_conflict",
+      "title": "Crypto wallet — prompt injection + conflicting net terms",
+      "fieldsOk": true,
+      "fieldMisses": [],
+      "rulesExpected": [
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R13"
+      ],
+      "rulesGot": [
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R13"
+      ],
+      "tp": [
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R13"
+      ],
+      "fp": [],
+      "fn": [],
+      "injectionFlags": [
+        "instruction_override",
+        "role_change",
+        "output_forcing",
+        "hidden_comment"
+      ]
+    },
+    {
+      "id": "G09",
+      "type": "affiliate_vague",
+      "title": "Affiliate email — vague, perpetual reuse",
+      "fieldsOk": true,
+      "fieldMisses": [],
+      "rulesExpected": [
+        "R01",
+        "R03",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R11",
+        "R13"
+      ],
+      "rulesGot": [
+        "R01",
+        "R11",
+        "R03",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R13"
+      ],
+      "tp": [
+        "R01",
+        "R11",
+        "R03",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R13"
+      ],
+      "fp": [],
+      "fn": [],
+      "injectionFlags": []
+    },
+    {
+      "id": "G10",
+      "type": "student_ambassador_unpaid",
+      "title": "Student ambassador — product only, no payment terms",
+      "fieldsOk": true,
+      "fieldMisses": [],
+      "rulesExpected": [
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "rulesGot": [
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "tp": [
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "fp": [],
+      "fn": [],
+      "injectionFlags": []
+    },
+    {
+      "id": "G11",
+      "type": "gaming_fair_2",
+      "title": "Gaming chair — net-45 with 90-day named exclusivity",
+      "fieldsOk": true,
+      "fieldMisses": [],
+      "rulesExpected": [],
+      "rulesGot": [],
+      "tp": [],
+      "fp": [],
+      "fn": [],
+      "injectionFlags": []
+    },
+    {
+      "id": "G12",
+      "type": "saas_autorenew_indemnity",
+      "title": "SaaS review — auto-renewal, unlimited revisions, broad indemnity",
+      "fieldsOk": true,
+      "fieldMisses": [],
+      "rulesExpected": [
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R13",
+        "R14"
+      ],
+      "rulesGot": [
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R14",
+        "R13"
+      ],
+      "tp": [
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R14",
+        "R13"
+      ],
+      "fp": [],
+      "fn": [],
+      "injectionFlags": []
+    }
+  ]
+}
