@@ -7,7 +7,15 @@ language toggle, BYOK key handling (sessionStorage only) and the delete-all-data
 Writes tools/results/e2e_results.json and screenshots to tools/screenshots/.
 """
 import os
-os.environ["LD_LIBRARY_PATH"] = "/workspace/tools/root/usr/lib/x86_64-linux-gnu:/workspace/tmp/syslibs/usr/lib/x86_64-linux-gnu"
+# In sandboxed build environments Chromium's shared libraries may live outside the default loader path.
+# On a normal machine these directories do not exist and the default library path is kept.
+_extra_libs = [
+    "/workspace/tools/root/usr/lib/x86_64-linux-gnu",
+    "/workspace/tmp/syslibs/usr/lib/x86_64-linux-gnu",
+]
+_existing = [d for d in _extra_libs if os.path.isdir(d)]
+if _existing:
+    os.environ["LD_LIBRARY_PATH"] = ":".join(_existing + ([os.environ["LD_LIBRARY_PATH"]] if os.environ.get("LD_LIBRARY_PATH") else []))
 
 import functools
 import http.server
