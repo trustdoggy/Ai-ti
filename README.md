@@ -5,6 +5,7 @@
 - 배포 주소: `https://trustdoggy.github.io/Ai-ti/genrank-lowspec/` (GitHub Pages · 공개 소스 이 저장소 브랜치 `genrank-lowspec`, 배포 저장소 `trustdoggy/Ai-ti` gh-pages 브랜치 `genrank-lowspec/`)
 - 시연 영상 (67초, 1080p): https://youtu.be/8qApgMuIILU (PET뮤직 YouTube, 공개 · 2026-12-22 게시)
 - 출품: GenRank.com 제1회 개발·영상 공모전 2027 **개발 트랙** (참가 번호 `0117`, 2026-12-22 제출)
+- 제출 결과: **예선 통과(공개됨) · AI 심사위원 1차 62.0 / 80** (`제출결과_개발트랙.md`)
 - 측정: GenRank.com API v2 · 방법론 v7.2 · 에디션 **2026-52** · **2026-12-20 측정** · AI 6곳
 - 스팀 상점 조회: 2026-12-22 (매주 자동 갱신)
 - 데이터 출처: **GenRank.com** (https://www.genrank.com) · 스팀 상점 공개 정보
