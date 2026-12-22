@@ -1,0 +1,4 @@
+「저사양 게임 검진소」는 GenRank.com 질문 "저사양 노트북에서도 돌아가는 게임 추천해 줘"(gaming-pc-best-general-5)에 AI 6곳이 최근 4주 동안 답한 24개 응답에서 52개 게임을 모아, 스팀 상점의 실제 최소 사양(메모리·저장 공간·그래픽 원문)·한국어 지원·가격·할인과 대조해 "내 노트북에서 진짜 돌아가는 게임"만 남기는 정적 웹앱입니다.
+
+■ 코드 안내 (커밋 루트 README.md에 실행 방법·API 경로 표): GenRank.com API v2 호출은 scripts/genrank_api.py — Authorization: Bearer $GENRANK_API_KEY로 https://www.genrank.com/api/v2{path} 호출(ETag/304, 429·503 재시도, 간격 제한). 수집·저장은 scripts/fetch_all.py가 data/genrank/*.json 스냅샷으로 저장하며 /categories/content-gaming-pc/questions, /questions/gaming-pc-best-general-5/results, /questions/{slug}/results, /entities/{slug}/overview, /categories/content-gaming-pc/rankings, /runs, /models, /methodology를 읽습니다. scripts/derive_data.py → data/site_data.json → scripts/build_site.py로 site/ 정적 HTML 66장을 만들며, 화면은 정적 파일만 읽어 브라우저에 서버 호출·API 키가 없습니다. 주간 갱신은 scripts/refresh_weekly.py(수집→파생→빌드→검증→배포), 워크플로 사본 docs/pages_workflow.yml.
+

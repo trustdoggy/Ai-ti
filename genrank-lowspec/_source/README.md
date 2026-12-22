@@ -2,12 +2,26 @@
 
 **GenRank.com AI 6곳이 "저사양 노트북에서도 돌아가는 게임"으로 추천한 52개를, 스팀 상점의 실제 최소 사양·한국어 지원·가격과 대조해 내 노트북에서 돌아가는 게임만 골라 주는 정적 웹 도구.**
 
-- 배포 주소: `https://trustdoggy.github.io/Ai-ti/genrank-lowspec/` (GitHub Pages · 공개 소스 `trustdoggy/Ai-ti` gh-pages 브랜치 `genrank-lowspec/`, 소스는 `genrank-lowspec/_source/`)
+- 배포 주소: `https://trustdoggy.github.io/Ai-ti/genrank-lowspec/` (GitHub Pages · 공개 소스 이 저장소 브랜치 `genrank-lowspec`, 배포 저장소 `trustdoggy/Ai-ti` gh-pages 브랜치 `genrank-lowspec/`)
 - 시연 영상 (67초, 1080p): https://youtu.be/8qApgMuIILU (PET뮤직 YouTube, 공개 · 2026-12-22 게시)
 - 출품: GenRank.com 제1회 개발·영상 공모전 2027 **개발 트랙** (참가 번호 `0117`, 2026-12-22 제출)
+- 제출 결과: **예선 통과(공개됨) · AI 심사위원 1차 62.0 / 80** (`제출결과_개발트랙.md`)
 - 측정: GenRank.com API v2 · 방법론 v7.2 · 에디션 **2026-52** · **2026-12-20 측정** · AI 6곳
 - 스팀 상점 조회: 2026-12-22 (매주 자동 갱신)
 - 데이터 출처: **GenRank.com** (https://www.genrank.com) · 스팀 상점 공개 정보
+
+---
+
+## 심사위원 확인용 — 코드·실행·GenRank API 호출 위치
+
+| 무엇 | 어디 |
+|---|---|
+| **GenRank.com API 호출 코드** | `scripts/genrank_api.py` — `Authorization: Bearer $GENRANK_API_KEY` 로 `GET https://www.genrank.com/api/v2{path}` 호출 (ETag/304, 429·503 재시도, 간격 제한). 실제 호출 순서는 `scripts/fetch_all.py`: `/categories/content-gaming-pc/questions` → `/questions/gaming-pc-best-general-5/results` → `/questions/{slug}/results` → `/entities/{slug}/overview` → `/categories/content-gaming-pc/rankings` → `/runs` → `/models` → `/methodology` |
+| **응답 저장·갱신** | `scripts/fetch_all.py`가 응답을 `data/genrank/*.json` 스냅샷으로 저장(ETag 재사용). 매주 월요일 06:00 KST에 다시 읽어 갱신하는 워크플로 `.github/workflows/pages.yml` (수동 `workflow_dispatch`·`scripts/deploy_aiti.py`) |
+| **화면 데이터 만들기** | `scripts/derive_data.py` → `data/site_data.json`, `scripts/build_site.py` → `site/` 정적 HTML 66장. **화면(브라우저)은 정적 파일만 읽고 서버 호출·API 키가 없습니다** |
+| **실행 방법** | 로컬 보기: `python3 -m http.server 8765 --directory site` → `http://localhost:8765/` · 데이터부터 다시 만들기: `GENRANK_API_KEY=… python3 scripts/fetch_all.py` → `python3 scripts/derive_data.py` → `python3 scripts/build_site.py` → `python3 scripts/validate.py` (Playwright 검사 포함) |
+| **검증 결과** | `validation_report.json` — 정적 66장·내부 링크·키 노출 0 + 브라우저 검사 16개 통과(`all_ok: true`), 모바일 390px 가로 넘침 0(스크린샷 `screenshots/20~25`) |
+| **API를 실제로 쓴 증거** | `data/genrank/` 스냅샷(질문 7·엔티티 52·카테고리·runs·models·methodology — 모두 GenRank.com API v2 실응답) · `data/genrank/_fetch_meta.json`(2026-12-22 09:10 KST 수집, 에디션 2026-52, 방법론 v7.2) · `data/genrank/steam/` 39개 스팀 응답 |
 
 ---
 

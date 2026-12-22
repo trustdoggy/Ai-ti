@@ -54,7 +54,9 @@ def main():
         run(["git", "clone", "-q", "--branch", "gh-pages", "--single-branch", REPO, str(CLONE)])
     else:
         run(["git", "fetch", "-q", "origin", "gh-pages"], cwd=CLONE)
-        run(["git", "reset", "-q", "--hard", "origin/gh-pages"], cwd=CLONE)
+    # 항상 gh-pages 브랜치에 커밋이 쌓이도록 체크아웃을 강제한다(다른 브랜치에 커밋이 생겨 push가 no-op 되는 사고 방지)
+    run(["git", "checkout", "-q", "-B", "gh-pages", "origin/gh-pages"], cwd=CLONE)
+    run(["git", "reset", "-q", "--hard", "origin/gh-pages"], cwd=CLONE)
 
     dst = CLONE / TARGET
     if dst.exists():
@@ -81,6 +83,10 @@ def main():
          "commit", "-q", "-m", msg], cwd=CLONE)
     run(["git", "push", "-q", "origin", "gh-pages"], cwd=CLONE)
     sha = run(["git", "rev-parse", "HEAD"], cwd=CLONE).stdout.strip()
+    remote = run(["git", "ls-remote", "origin", "gh-pages"], cwd=CLONE).stdout.split()[0]
+    if remote != sha:
+        print("WARNING: remote gh-pages", remote, "!= local", sha)
+        raise SystemExit(2)
     print("pushed", sha)
     print("commit url: https://github.com/trustdoggy/Ai-ti/commit/" + sha)
 
