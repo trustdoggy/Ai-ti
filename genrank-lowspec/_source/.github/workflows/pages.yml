@@ -1,0 +1,74 @@
+name: weekly-refresh-pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # 매주 월요일 06:00 KST (= 일요일 21:00 UTC). GenRank.com 주간 측정(일요일 밤~월요일 새벽)이 끝난 뒤 갱신.
+    - cron: "0 21 * * 0"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow (OG 이미지 생성용)
+        run: pip install "pillow>=11,<12"
+
+      - name: Fetch GenRank.com API v2 + Steam 공개 정보
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}   # 저장소·화면에는 없음. 이 secret 에만.
+        run: python3 scripts/fetch_all.py
+
+      - name: Derive site data
+        run: python3 scripts/derive_data.py
+
+      - name: Build static site
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          export SITE_URL="${SITE_URL:-https://trustdoggy.github.io/genrank-lowspec}"
+          echo "SITE_URL=$SITE_URL"
+          python3 scripts/build_site.py
+
+      - name: Commit refreshed snapshot (if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/genrank site
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "chore: weekly refresh $(TZ=Asia/Seoul date +%F)"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

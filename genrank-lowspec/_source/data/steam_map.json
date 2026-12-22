@@ -1,0 +1,510 @@
+{
+ "note": "entity slug -> Steam 앱 매칭표 (빌드 시 사람이 확인). status: steam | other_platform | series | unmapped",
+ "entities": {
+  "stardew-valley-2": {
+   "status": "steam",
+   "appid": 413150,
+   "match": [
+    "Stardew Valley",
+    "스타듀 밸리",
+    "스타듀 밸리"
+   ],
+   "name": "Stardew Valley",
+   "slug": "stardew-valley-2"
+  },
+  "terraria-2": {
+   "status": "steam",
+   "appid": 105600,
+   "match": [
+    "Terraria",
+    "테라리아"
+   ],
+   "name": "Terraria",
+   "slug": "terraria-2"
+  },
+  "슬레이-더-스파이어": {
+   "status": "steam",
+   "appid": 646570,
+   "match": [
+    "Slay the Spire",
+    "슬레이 더 스파이어"
+   ],
+   "name": "슬레이 더 스파이어",
+   "slug": "슬레이-더-스파이어"
+  },
+  "vampire-survivors-2": {
+   "status": "steam",
+   "appid": 1794680,
+   "match": [
+    "Vampire Survivors",
+    "뱀파이어 서바이버즈",
+    "뱀파이어 서바이벌"
+   ],
+   "name": "Vampire Survivors",
+   "slug": "vampire-survivors-2"
+  },
+  "발라트로": {
+   "status": "steam",
+   "appid": 2379780,
+   "match": [
+    "Balatro",
+    "발라트로"
+   ],
+   "name": "발라트로",
+   "slug": "발라트로"
+  },
+  "hollow-knight-2": {
+   "status": "steam",
+   "appid": 367520,
+   "match": [
+    "Hollow Knight",
+    "할로우 나이트",
+    "홀로우 나이트"
+   ],
+   "name": "Hollow Knight",
+   "slug": "hollow-knight-2"
+  },
+  "언더테일": {
+   "status": "steam",
+   "appid": 391540,
+   "match": [
+    "Undertale",
+    "언더테일"
+   ],
+   "name": "언더테일",
+   "slug": "언더테일"
+  },
+  "celeste-2": {
+   "status": "steam",
+   "appid": 504230,
+   "match": [
+    "Celeste",
+    "셀레스트"
+   ],
+   "name": "Celeste",
+   "slug": "celeste-2"
+  },
+  "into-the-breach-2": {
+   "status": "steam",
+   "appid": 590380,
+   "match": [
+    "Into the Breach",
+    "인투 더 브리치",
+    "인투더 브리치"
+   ],
+   "name": "Into the Breach",
+   "slug": "into-the-breach-2"
+  },
+  "페이퍼-플리즈": {
+   "status": "steam",
+   "appid": 239030,
+   "match": [
+    "Papers, Please",
+    "페이퍼 플리즈",
+    "Papers Please"
+   ],
+   "name": "페이퍼 플리즈",
+   "slug": "페이퍼-플리즈"
+  },
+  "리그-오브-레전드": {
+   "status": "other_platform",
+   "platform": "라이엇 게임즈 런처",
+   "match": [
+    "League of Legends",
+    "리그 오브 레전드",
+    "LoL"
+   ],
+   "name": "리그 오브 레전드",
+   "slug": "리그-오브-레전드"
+  },
+  "브롤할라": {
+   "status": "steam",
+   "appid": 291550,
+   "match": [
+    "Brawlhalla",
+    "브롤할라"
+   ],
+   "name": "브롤할라",
+   "slug": "브롤할라"
+  },
+  "포털-2": {
+   "status": "steam",
+   "appid": 620,
+   "match": [
+    "Portal 2",
+    "포털 2"
+   ],
+   "name": "포털 2",
+   "slug": "포털-2"
+  },
+  "valorant-2": {
+   "status": "other_platform",
+   "platform": "라이엇 게임즈 런처",
+   "match": [
+    "Valorant",
+    "발로란트"
+   ],
+   "name": "Valorant",
+   "slug": "valorant-2"
+  },
+  "hades-2": {
+   "status": "steam",
+   "appid": 1145360,
+   "match": [
+    "Hades",
+    "하데스"
+   ],
+   "name": "Hades",
+   "slug": "hades-2"
+  },
+  "l4d2": {
+   "status": "steam",
+   "appid": 550,
+   "match": [
+    "Left 4 Dead 2",
+    "레프트 4 데드 2",
+    "L4D2",
+    "Left 4 Dead"
+   ],
+   "name": "L4D2",
+   "slug": "l4d2"
+  },
+  "팀-포트리스-2": {
+   "status": "steam",
+   "appid": 440,
+   "match": [
+    "Team Fortress 2",
+    "팀 포트리스 2",
+    "TF2"
+   ],
+   "name": "팀 포트리스 2",
+   "slug": "팀-포트리스-2"
+  },
+  "하프라이프-2": {
+   "status": "steam",
+   "appid": 220,
+   "match": [
+    "Half-Life 2",
+    "하프라이프 2",
+    "하프 라이프 2"
+   ],
+   "name": "하프라이프 2",
+   "slug": "하프라이프-2"
+  },
+  "데이브-더-다이버": {
+   "status": "steam",
+   "appid": 1868140,
+   "match": [
+    "Dave the Diver",
+    "데이브 더 다이버"
+   ],
+   "name": "데이브 더 다이버",
+   "slug": "데이브-더-다이버"
+  },
+  "hotline-miami-2": {
+   "status": "steam",
+   "appid": 219150,
+   "match": [
+    "Hotline Miami"
+   ],
+   "name": "Hotline Miami",
+   "slug": "hotline-miami-2"
+  },
+  "어몽어스": {
+   "status": "steam",
+   "appid": 945360,
+   "match": [
+    "Among Us",
+    "어몽어스"
+   ],
+   "name": "어몽어스",
+   "slug": "어몽어스"
+  },
+  "ftl-faster-than-light-2": {
+   "status": "steam",
+   "appid": 212680,
+   "match": [
+    "FTL",
+    "Faster Than Light"
+   ],
+   "name": "FTL: Faster Than Light",
+   "slug": "ftl-faster-than-light-2"
+  },
+  "배트맨-아캄-어사일럼": {
+   "status": "steam",
+   "appid": 35140,
+   "match": [
+    "Arkham Asylum",
+    "아캄 어사일럼"
+   ],
+   "name": "배트맨: 아캄 어사일럼",
+   "slug": "배트맨-아캄-어사일럼"
+  },
+  "데드-셀": {
+   "status": "steam",
+   "appid": 588650,
+   "match": [
+    "Dead Cells",
+    "데드 셀"
+   ],
+   "name": "데드 셀",
+   "slug": "데드-셀"
+  },
+  "skyrim": {
+   "status": "steam",
+   "appid": 489830,
+   "match": [
+    "Skyrim",
+    "스카이림"
+   ],
+   "name": "Skyrim",
+   "slug": "skyrim"
+  },
+  "마인크래프트": {
+   "status": "other_platform",
+   "platform": "자체 런처(모장)",
+   "match": [
+    "Minecraft",
+    "마인크래프트"
+   ],
+   "name": "마인크래프트",
+   "slug": "마인크래프트"
+  },
+  "심즈-4": {
+   "status": "steam",
+   "appid": 1222670,
+   "match": [
+    "The Sims 4",
+    "심즈 4"
+   ],
+   "name": "심즈 4",
+   "slug": "심즈-4"
+  },
+  "킹덤-러쉬": {
+   "status": "unmapped",
+   "note": "스팀 상점 검색에서 원작 앱을 확인하지 못함(후속작만 검색됨)",
+   "match": [
+    "Kingdom Rush",
+    "킹덤 러쉬"
+   ],
+   "name": "킹덤 러쉬",
+   "slug": "킹덤-러쉬"
+  },
+  "문라이터": {
+   "status": "steam",
+   "appid": 606150,
+   "match": [
+    "Moonlighter",
+    "문라이터"
+   ],
+   "name": "문라이터",
+   "slug": "문라이터"
+  },
+  "openttd": {
+   "status": "steam",
+   "appid": 1536610,
+   "match": [
+    "OpenTTD"
+   ],
+   "name": "OpenTTD",
+   "slug": "openttd"
+  },
+  "브로타토": {
+   "status": "steam",
+   "appid": 1942280,
+   "match": [
+    "Brotato",
+    "브로타토"
+   ],
+   "name": "브로타토",
+   "slug": "브로타토"
+  },
+  "산나비": {
+   "status": "steam",
+   "appid": 1562700,
+   "match": [
+    "SANABI",
+    "산나비"
+   ],
+   "name": "산나비",
+   "slug": "산나비"
+  },
+  "the-binding-of-isaac": {
+   "status": "steam",
+   "appid": 250900,
+   "match": [
+    "Binding of Isaac",
+    "바인딩 오브 아이작"
+   ],
+   "name": "The Binding of Isaac",
+   "slug": "the-binding-of-isaac"
+  },
+  "카타나-제로": {
+   "status": "steam",
+   "appid": 460950,
+   "match": [
+    "Katana ZERO",
+    "카타나 제로"
+   ],
+   "name": "카타나 제로",
+   "slug": "카타나-제로"
+  },
+  "rimworld-2": {
+   "status": "steam",
+   "appid": 294100,
+   "match": [
+    "RimWorld",
+    "림월드"
+   ],
+   "name": "RimWorld",
+   "slug": "rimworld-2"
+  },
+  "언리얼-월드": {
+   "status": "unmapped",
+   "note": "스팀에 비슷한 이름의 앱이 둘 있어 대표작을 특정하지 않음",
+   "match": [
+    "UnReal World",
+    "Unreal World"
+   ],
+   "name": "언리얼 월드",
+   "slug": "언리얼-월드"
+  },
+  "에이지-오브-엠파이어": {
+   "status": "series",
+   "note": "시리즈 이름으로 추천되어 대표작을 특정하지 않음",
+   "name": "에이지 오브 엠파이어",
+   "slug": "에이지-오브-엠파이어"
+  },
+  "워크래프트": {
+   "status": "series",
+   "note": "시리즈 이름으로 추천되어 대표작을 특정하지 않음",
+   "name": "워크래프트",
+   "slug": "워크래프트"
+  },
+  "portal-3": {
+   "status": "steam",
+   "appid": 400,
+   "match": [
+    "Portal",
+    "포털"
+   ],
+   "name": "Portal",
+   "slug": "portal-3"
+  },
+  "animal-well-2": {
+   "status": "steam",
+   "appid": 813230,
+   "match": [
+    "Animal Well",
+    "애니멀 웰"
+   ],
+   "name": "Animal Well",
+   "slug": "animal-well-2"
+  },
+  "diablo-ii-2": {
+   "status": "other_platform",
+   "platform": "배틀넷",
+   "match": [
+    "Diablo II",
+    "디아블로 2",
+    "디아블로 II"
+   ],
+   "name": "Diablo II",
+   "slug": "diablo-ii-2"
+  },
+  "배트맨-아캄-시티": {
+   "status": "steam",
+   "appid": 200260,
+   "match": [
+    "Arkham City",
+    "아캄 시티"
+   ],
+   "name": "배트맨: 아캄 시티",
+   "slug": "배트맨-아캄-시티"
+  },
+  "폴아웃-시리즈": {
+   "status": "series",
+   "note": "시리즈 이름으로 추천되어 대표작을 특정하지 않음",
+   "name": "폴아웃 시리즈",
+   "slug": "폴아웃-시리즈"
+  },
+  "심즈-시리즈": {
+   "status": "series",
+   "note": "시리즈 이름으로 추천되어 대표작을 특정하지 않음",
+   "name": "심즈 시리즈",
+   "slug": "심즈-시리즈"
+  },
+  "배트맨-아캄-오리진": {
+   "status": "steam",
+   "appid": 209000,
+   "match": [
+    "Arkham Origins",
+    "아캄 오리진"
+   ],
+   "name": "배트맨: 아캄 오리진",
+   "slug": "배트맨-아캄-오리진"
+  },
+  "배트맨-아캄-나이트": {
+   "status": "steam",
+   "appid": 208650,
+   "match": [
+    "Arkham Knight",
+    "아캄 나이트"
+   ],
+   "name": "배트맨: 아캄 나이트",
+   "slug": "배트맨-아캄-나이트"
+  },
+  "롤러코스터-타이쿤-시리즈": {
+   "status": "series",
+   "note": "시리즈 이름으로 추천되어 대표작을 특정하지 않음",
+   "name": "롤러코스터 타이쿤 시리즈",
+   "slug": "롤러코스터-타이쿤-시리즈"
+  },
+  "day-of-defeat-source": {
+   "status": "steam",
+   "appid": 300,
+   "match": [
+    "Day of Defeat"
+   ],
+   "name": "Day of Defeat: Source",
+   "slug": "day-of-defeat-source"
+  },
+  "카운터-스트라이크-시리즈": {
+   "status": "series",
+   "note": "시리즈 이름으로 추천되어 대표작을 특정하지 않음",
+   "name": "카운터 스트라이크 시리즈",
+   "slug": "카운터-스트라이크-시리즈"
+  },
+  "sven-coop": {
+   "status": "unmapped",
+   "note": "하프라이프 모드 기반으로 스팀 단독 앱을 확인하지 못함",
+   "match": [
+    "Sven-Coop",
+    "Sven Co-op"
+   ],
+   "name": "Sven-Coop",
+   "slug": "sven-coop"
+  },
+  "gta-san-andreas-2": {
+   "status": "steam",
+   "appid": 1547000,
+   "note": "스팀에서 판매 중인 Definitive Edition 기준",
+   "match": [
+    "San Andreas",
+    "산 안드레아스"
+   ],
+   "name": "GTA: San Andreas",
+   "slug": "gta-san-andreas-2"
+  },
+  "팩토리오": {
+   "status": "steam",
+   "appid": 427520,
+   "match": [
+    "Factorio",
+    "팩토리오"
+   ],
+   "name": "팩토리오",
+   "slug": "팩토리오"
+  }
+ }
+}

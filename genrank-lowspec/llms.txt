@@ -1,0 +1,17 @@
+# 저사양 게임 검진소 (Low-Spec Game Clinic)
+
+> GenRank.com AI 6곳이 '저사양 노트북에서도 돌아가는 게임'으로 추천한 52개를 스팀 상점 최소 사양·한국어·가격과 대조해, 내 노트북에서 돌아가는 게임만 골라 주는 정적 웹 도구.
+> 에디션 2026-52 · 2026년 12월 20일 측정 · 방법론 v7.2 · 스팀 조회 2026년 12월 22일
+> 데이터 출처: GenRank.com (https://www.genrank.com) · 스팀 상점 공개 정보
+
+## 핵심 페이지
+- 홈 검진기: https://trustdoggy.github.io/Ai-ti/genrank-lowspec/
+- 저사양 질문: https://trustdoggy.github.io/Ai-ti/genrank-lowspec/q/gaming-pc-best-general-5/
+- PC 게임 카테고리: https://trustdoggy.github.io/Ai-ti/genrank-lowspec/c/content-gaming-pc/
+- 방법과 출처: https://trustdoggy.github.io/Ai-ti/genrank-lowspec/about/
+
+## 사실
+- AI 추천 52개 중 스팀에서 최소 사양을 확인한 게임 39개.
+- 4GB·30GB 노트북 기준 합격 34개, 부적합 5개.
+- 스팀에서 확인된 39개 중 한국어 미지원 10개, 할인 중 34개.
+- 게임별 검진표: https://trustdoggy.github.io/Ai-ti/genrank-lowspec/g/<slug>/

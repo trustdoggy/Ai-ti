@@ -1,0 +1,145 @@
+{
+ "static": {
+  "pages": 66,
+  "problems": [],
+  "titles": {},
+  "og_missing": [],
+  "broken_links": [],
+  "jsonld_bad": [],
+  "sitemap_urls": 65,
+  "titles_count": 65,
+  "canonicals": 65,
+  "robots_ok": true,
+  "key_leaks": [],
+  "og_files": 65
+ },
+ "browser": {
+  "errors": [],
+  "checks": [
+   {
+    "name": "summary ram=8 sto=30 budget=all ko=False coop=False q=",
+    "ok": true,
+    "expected": [
+     38,
+     52
+    ],
+    "got": "8GB · 저장 30GB 노트북에서 돌아가는 게임 38개 / 조건에 맞는 52개 중"
+   },
+   {
+    "name": "fonts loaded",
+    "ok": true,
+    "got": true
+   },
+   {
+    "name": "summary ram=4 sto=30 budget=all ko=False coop=False q=",
+    "ok": true,
+    "expected": [
+     34,
+     52
+    ],
+    "got": "4GB · 저장 30GB 노트북에서 돌아가는 게임 34개 / 조건에 맞는 52개 중"
+   },
+   {
+    "name": "summary ram=4 sto=10 budget=all ko=False coop=False q=",
+    "ok": true,
+    "expected": [
+     28,
+     52
+    ],
+    "got": "4GB · 저장 10GB 노트북에서 돌아가는 게임 28개 / 조건에 맞는 52개 중"
+   },
+   {
+    "name": "summary ram=4 sto=30 budget=5000 ko=False coop=False q=",
+    "ok": true,
+    "expected": [
+     19,
+     20
+    ],
+    "got": "4GB · 저장 30GB 노트북에서 돌아가는 게임 19개 / 조건에 맞는 20개 중"
+   },
+   {
+    "name": "summary ram=4 sto=30 budget=5000 ko=True coop=False q=",
+    "ok": true,
+    "expected": [
+     13,
+     14
+    ],
+    "got": "4GB · 저장 30GB 노트북에서 돌아가는 게임 13개 / 조건에 맞는 14개 중"
+   },
+   {
+    "name": "summary ram=4 sto=30 budget=5000 ko=True coop=True q=",
+    "ok": true,
+    "expected": [
+     6,
+     6
+    ],
+    "got": "4GB · 저장 30GB 노트북에서 돌아가는 게임 6개 / 조건에 맞는 6개 중"
+   },
+   {
+    "name": "empty state visible for no-match search",
+    "ok": true,
+    "got": true
+   },
+   {
+    "name": "summary ram=8 sto=30 budget=all ko=False coop=False q=",
+    "ok": true,
+    "expected": [
+     38,
+     52
+    ],
+    "got": "8GB · 저장 30GB 노트북에서 돌아가는 게임 38개 / 조건에 맞는 52개 중"
+   },
+   {
+    "name": "URL query sync",
+    "ok": true,
+    "got": "http://127.0.0.1:8791/?ram=16"
+   },
+   {
+    "name": "sort by price changes first item (free game first)",
+    "ok": true,
+    "got": "브롤할라"
+   },
+   {
+    "name": "summary ram=4 sto=30 budget=all ko=True coop=False q=",
+    "ok": true,
+    "expected": [
+     25,
+     29
+    ],
+    "got": "4GB · 저장 30GB 노트북에서 돌아가는 게임 25개 / 조건에 맞는 29개 중"
+   },
+   {
+    "name": "URL params applied on load",
+    "ok": true,
+    "got": [
+     "true",
+     "true"
+    ]
+   },
+   {
+    "name": "all 66 pages load without HTTP>=400",
+    "ok": true,
+    "got": []
+   },
+   {
+    "name": "no page JS errors",
+    "ok": true,
+    "got": []
+   },
+   {
+    "name": "mobile 390px no horizontal overflow",
+    "ok": true,
+    "got": {
+     "/": 0,
+     "/about/": 0,
+     "/c/content-gaming-pc/": 0,
+     "/spec/4gb/": 0,
+     "/q/gaming-pc-best-general-5/": 0,
+     "/g/stardew-valley-2/": 0,
+     "/g/리그-오브-레전드/": 0
+    }
+   }
+  ]
+ },
+ "all_ok": true
+}
