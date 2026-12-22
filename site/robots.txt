@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trustdoggy.github.io/Ai-ti/genrank-lowspec/sitemap.xml
