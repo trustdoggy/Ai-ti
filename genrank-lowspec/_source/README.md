@@ -2,8 +2,9 @@
 
 **GenRank.com AI 6곳이 "저사양 노트북에서도 돌아가는 게임"으로 추천한 52개를, 스팀 상점의 실제 최소 사양·한국어 지원·가격과 대조해 내 노트북에서 돌아가는 게임만 골라 주는 정적 웹 도구.**
 
-- 배포 주소: `https://trustdoggy.github.io/Ai-ti/genrank-lowspec/` (GitHub Pages · 공개 소스 `trustdoggy/Ai-ti` gh-pages 브랜치 `genrank-lowspec/`)
-- 출품: GenRank.com 제1회 개발·영상 공모전 2027 **개발 트랙** (참가 번호 `0117`, 개발 트랙 제출 전)
+- 배포 주소: `https://trustdoggy.github.io/Ai-ti/genrank-lowspec/` (GitHub Pages · 공개 소스 `trustdoggy/Ai-ti` gh-pages 브랜치 `genrank-lowspec/`, 소스는 `genrank-lowspec/_source/`)
+- 시연 영상 (67초, 1080p): https://youtu.be/8qApgMuIILU (PET뮤직 YouTube, 공개 · 2026-12-22 게시)
+- 출품: GenRank.com 제1회 개발·영상 공모전 2027 **개발 트랙** (참가 번호 `0117`, 2026-12-22 제출)
 - 측정: GenRank.com API v2 · 방법론 v7.2 · 에디션 **2026-52** · **2026-12-20 측정** · AI 6곳
 - 스팀 상점 조회: 2026-12-22 (매주 자동 갱신)
 - 데이터 출처: **GenRank.com** (https://www.genrank.com) · 스팀 상점 공개 정보
